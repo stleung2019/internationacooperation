@@ -1,0 +1,3184 @@
+!DOCTYPE html
+html lang=en
+head
+    meta charset=UTF-8
+    meta name=viewport content=width=device-width, initial-scale=1.0
+    titleCity Energy Mix Optimizertitle
+    script src=httpscdn.tailwindcss.comscript
+    script src=httpscdn.jsdelivr.netnpmchart.jsscript
+head
+body class=bg-gradient-to-br from-blue-50 to-green-50 min-h-screen
+    div class=container mx-auto px-4 py-8
+        !-- Header --
+        div class=text-center mb-8
+            h1 class=text-4xl font-bold text-gray-800 mb-2🏙️ City Energy Mix Optimizerh1
+            p class=text-lg text-gray-600Strategic energy planning for sustainable citiesp
+        div
+
+        !-- Main Dashboard --
+        div class=grid grid-cols-1 lggrid-cols-3 gap-6
+            !-- Left Panel - Controls --
+            div class=lgcol-span-1 space-y-6
+                !-- City Scenario Selector --
+                div class=bg-white rounded-xl shadow-lg p-6
+                    h2 class=text-xl font-semibold text-gray-800 mb-4🌍 Select City Scenarioh2
+                    div class=space-y-3 mb-4
+                        button onclick=loadCityScenario('saopaulo') class=w-full p-3 text-left border-2 border-gray-200 rounded-lg hoverborder-green-500 hoverbg-green-50 transition duration-200
+                            div class=font-semibold text-gray-800🇧🇷 São Paulo, Brazildiv
+                            div class=text-xs text-gray-600Emerging economy • High renewables potentialdiv
+                        button
+                        
+                        button onclick=loadCityScenario('mumbai') class=w-full p-3 text-left border-2 border-gray-200 rounded-lg hoverborder-orange-500 hoverbg-orange-50 transition duration-200
+                            div class=font-semibold text-gray-800🇮🇳 Mumbai, Indiadiv
+                            div class=text-xs text-gray-600Rapid growth • Coal dependency • Solar potentialdiv
+                        button
+                        
+                        button onclick=loadCityScenario('berlin') class=w-full p-3 text-left border-2 border-gray-200 rounded-lg hoverborder-blue-500 hoverbg-blue-50 transition duration-200
+                            div class=font-semibold text-gray-800🇩🇪 Berlin, Germanydiv
+                            div class=text-xs text-gray-600Green transition leader • High efficiencydiv
+                        button
+                        
+                        button onclick=loadCityScenario('dubai') class=w-full p-3 text-left border-2 border-gray-200 rounded-lg hoverborder-purple-500 hoverbg-purple-50 transition duration-200
+                            div class=font-semibold text-gray-800🇦🇪 Dubai, UAEdiv
+                            div class=text-xs text-gray-600Oil-rich • Diversification goals • Solar investmentsdiv
+                        button
+                        
+                        button onclick=loadCityScenario('sydney') class=w-full p-3 text-left border-2 border-gray-200 rounded-lg hoverborder-teal-500 hoverbg-teal-50 transition duration-200
+                            div class=font-semibold text-gray-800🇦🇺 Sydney, Australiadiv
+                            div class=text-xs text-gray-600Coal legacy • Strong renewable potential • Mining economydiv
+                        button
+                        
+                        button onclick=loadCityScenario('houston') class=w-full p-3 text-left border-2 border-gray-200 rounded-lg hoverborder-indigo-500 hoverbg-indigo-50 transition duration-200
+                            div class=font-semibold text-gray-800🇺🇸 Houston, USAdiv
+                            div class=text-xs text-gray-600Energy capital • Oil & gas heritage • Wind power growthdiv
+                        button
+                        
+                        button onclick=loadCityScenario('lagos') class=w-full p-3 text-left border-2 border-gray-200 rounded-lg hoverborder-emerald-500 hoverbg-emerald-50 transition duration-200
+                            div class=font-semibold text-gray-800🇳🇬 Lagos, Nigeriadiv
+                            div class=text-xs text-gray-600Megacity • Energy access challenges • Solar potentialdiv
+                        button
+                        
+                        button onclick=loadCityScenario('jakarta') class=w-full p-3 text-left border-2 border-gray-200 rounded-lg hoverborder-rose-500 hoverbg-rose-50 transition duration-200
+                            div class=font-semibold text-gray-800🇮🇩 Jakarta, Indonesiadiv
+                            div class=text-xs text-gray-600Coal dependency • Geothermal potential • Island challengesdiv
+                        button
+                    div
+                div
+
+                !-- City Info --
+                div class=bg-white rounded-xl shadow-lg p-6
+                    h2 class=text-xl font-semibold text-gray-800 mb-4🏛️ City Informationh2
+                    div class=space-y-4
+                        div
+                            label class=block text-sm font-medium text-gray-700 mb-2City Namelabel
+                            input type=text id=cityName value=Metro City class=w-full px-3 py-2 border border-gray-300 rounded-lg focusring-2 focusring-blue-500 focusborder-transparent
+                        div
+                        div
+                            label class=block text-sm font-medium text-gray-700 mb-2Population (millions)label
+                            input type=number id=population value=0.5 step=0.1 class=w-full px-3 py-2 border border-gray-300 rounded-lg focusring-2 focusring-blue-500 focusborder-transparent
+                        div
+                        div
+                            label class=block text-sm font-medium text-gray-700 mb-2GDP per Capita (USD)label
+                            input type=number id=gdpPerCapita value=25000 class=w-full px-3 py-2 border border-gray-300 rounded-lg focusring-2 focusring-blue-500 focusborder-transparent
+                        div
+                        div
+                            label class=block text-sm font-medium text-gray-700 mb-2CO₂ Emissions per Capita (tonsyear)label
+                            input type=number id=co2PerCapita value=8.5 step=0.1 class=w-full px-3 py-2 border border-gray-300 rounded-lg focusring-2 focusring-blue-500 focusborder-transparent
+                        div
+                        div
+                            label class=block text-sm font-medium text-gray-700 mb-2Energy Demand (MW)label
+                            input type=number id=energyDemand value=800 class=w-full px-3 py-2 border border-gray-300 rounded-lg focusring-2 focusring-blue-500 focusborder-transparent
+                        div
+                        div
+                            label class=block text-sm font-medium text-gray-700 mb-2Major Economic Activitieslabel
+                            textarea id=economicActivities rows=2 class=w-full px-3 py-2 border border-gray-300 rounded-lg focusring-2 focusring-blue-500 focusborder-transparentManufacturing, Services, Technologytextarea
+                        div
+                    div
+                div
+            div
+
+            !-- Right Panel - Analysis --
+            div class=lgcol-span-2 space-y-6
+                !-- Energy Mix Overview --
+                div class=bg-white rounded-xl shadow-lg p-6
+                    h2 class=text-xl font-semibold text-gray-800 mb-4📊 Current Energy Mixh2
+                    
+                    !-- Pie Chart --
+                    div class=mb-6
+                        div class=relative h-80
+                            canvas id=energyChartcanvas
+                        div
+                    div
+                    
+                    !-- Current Mix Display --
+                    div class=mb-6
+                        div id=currentMixDisplay class=space-y-2
+                            !-- Will be populated by JavaScript --
+                        div
+                    div
+                div
+
+                !-- Key Metrics --
+                div class=grid grid-cols-1 mdgrid-cols-3 gap-4
+                    div class=bg-white rounded-xl shadow-lg p-6 text-center
+                        div class=text-3xl mb-2🌱div
+                        div class=text-2xl font-bold text-green-600 id=renewablePercent60%div
+                        div class=text-sm text-gray-600Renewable Energydiv
+                    div
+                    
+                    div class=bg-white rounded-xl shadow-lg p-6 text-center
+                        div class=text-3xl mb-2💰div
+                        div class=text-2xl font-bold text-blue-600 id=estimatedCost$2.4Bdiv
+                        div class=text-sm text-gray-600Annual Costdiv
+                    div
+                    
+                    div class=bg-white rounded-xl shadow-lg p-6 text-center
+                        div class=text-3xl mb-2🌍div
+                        div class=text-2xl font-bold text-red-600 id=carbonEmissions1.2Mdiv
+                        div class=text-sm text-gray-600Tons CO₂yeardiv
+                    div
+                div
+
+                !-- Recommendations --
+                div class=bg-white rounded-xl shadow-lg p-6
+                    div class=flex items-center justify-between mb-4
+                        h2 class=text-xl font-semibold text-gray-800💡 AI Recommendationsh2
+                        button id=seekRecommendationsBtn onclick=toggleRecommendations() class=bg-blue-600 hoverbg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-200
+                            🤖 Seek Recommendations
+                        button
+                    div
+                    div id=recommendations class=space-y-3 style=display none;
+                        !-- Recommendations will be populated by JavaScript --
+                    div
+                    div id=recommendationsPlaceholder class=text-center py-8 text-gray-500
+                        div class=text-4xl mb-2🤖div
+                        div class=text-lg font-medium mb-2AI Analysis Availablediv
+                        div class=text-smClick Seek Recommendations to get personalized energy strategy insightsdiv
+                    div
+                div
+
+                !-- Strategic Energy Plans --
+                div id=strategicPlansSection class=bg-white rounded-xl shadow-lg p-6
+                    h2 class=text-xl font-semibold text-gray-800 mb-4🎯 Strategic Energy Plansh2
+                    div id=energyPlans class=space-y-3
+                        !-- Energy plans will be populated by JavaScript --
+                    div
+                    
+                    div class=mt-6 p-4 bg-blue-50 rounded-lg
+                        div class=text-sm text-blue-800 font-medium mb-2💡 Implementation Timelinediv
+                        div class=text-xs text-blue-700
+                            Selected plans will be implemented over 5-10 years with phased rollout and regular progress monitoring.
+                        div
+                    div
+                    
+                    div id=analyzeButton class=mt-6 text-center style=display none;
+                        div class=bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4
+                            div class=flex items-center justify-between
+                                div
+                                    div class=font-semibold text-blue-800Ready for Analysisdiv
+                                    div class=text-sm text-blue-600 id=selectedPlansCount0 plans selecteddiv
+                                div
+                                div class=text-2xl📊div
+                            div
+                        div
+                        button onclick=showResultsPage() class=bg-green-600 hoverbg-green-700 text-white font-bold py-3 px-8 rounded-lg transition duration-200 text-lg shadow-lg
+                            🚀 Analyze Implementation Impact
+                        button
+                        div class=mt-2 text-sm text-gray-600
+                            View comprehensive analysis of your selected energy strategy
+                        div
+                    div
+                div
+
+                !-- Results Page (Initially Hidden) --
+                div id=resultsPage class=bg-white rounded-xl shadow-lg p-6 style=display none;
+                    div class=bg-gradient-to-r from-green-50 to-blue-50 border border-green-200 rounded-lg p-6 mb-6
+                        div class=flex items-center justify-between
+                            div
+                                h2 class=text-3xl font-bold text-gray-800 mb-2📊 Implementation Analysis Resultsh2
+                                p class=text-gray-600Comprehensive impact assessment of your selected energy strategyp
+                            div
+                            button onclick=backToPlanning() class=bg-gray-500 hoverbg-gray-600 text-white font-semibold py-3 px-6 rounded-lg transition duration-200 shadow-md
+                                ← Back to Planning
+                            button
+                        div
+                    div
+                    
+                    !-- Selected Plans Summary --
+                    div class=mb-6
+                        h3 class=text-lg font-semibold text-gray-800 mb-3✅ Selected Strategic Plansh3
+                        div id=selectedPlansSummary class=space-y-2
+                            !-- Will be populated by JavaScript --
+                        div
+                    div
+
+                    !-- Impact Analysis --
+                    div class=grid grid-cols-1 mdgrid-cols-2 gap-6 mb-6
+                        !-- BeforeAfter Comparison --
+                        div class=bg-gray-50 rounded-lg p-4
+                            h4 class=font-semibold text-gray-800 mb-3📊 Energy Mix Transformationh4
+                            div id=beforeAfterComparison
+                                !-- Will be populated by JavaScript --
+                            div
+                        div
+
+                        !-- Key Metrics Impact --
+                        div class=bg-gray-50 rounded-lg p-4
+                            h4 class=font-semibold text-gray-800 mb-3📈 Impact Metricsh4
+                            div id=impactMetrics
+                                !-- Will be populated by JavaScript --
+                            div
+                        div
+                    div
+
+
+
+                    !-- Environmentalist Comments --
+                    div class=mb-6
+                        h3 class=text-lg font-semibold text-gray-800 mb-3🌱 Expert Environmental Commentaryh3
+                        div id=environmentalistComments class=space-y-4
+                            !-- Will be populated by JavaScript --
+                        div
+                    div
+
+                    !-- International Community Assessment --
+                    div class=mb-6
+                        h3 class=text-lg font-semibold text-gray-800 mb-3🌍 International Community Assessmenth3
+                        div id=internationalComments class=space-y-4
+                            !-- Will be populated by JavaScript --
+                        div
+                    div
+
+                    !-- Implementation Roadmap --
+                    div class=mb-6
+                        h3 class=text-lg font-semibold text-gray-800 mb-3🗓️ Implementation Roadmaph3
+                        div id=implementationRoadmap class=bg-blue-50 border border-blue-200 rounded-lg p-4
+                            !-- Will be populated by JavaScript --
+                        div
+                    div
+
+                    !-- Economic Analysis --
+                    div class=mb-6
+                        h3 class=text-lg font-semibold text-gray-800 mb-3💰 Economic Analysish3
+                        div id=economicAnalysis class=bg-yellow-50 border border-yellow-200 rounded-lg p-4
+                            !-- Will be populated by JavaScript --
+                        div
+                    div
+
+                    !-- Additional Strategic Plan Selection --
+                    div class=mb-6
+                        h3 class=text-lg font-semibold text-gray-800 mb-3🎯 Additional Strategic Plan Selectionh3
+                        div class=bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4
+                            div class=flex items-center mb-3
+                                span class=text-2xl mr-2🏛️span
+                                div
+                                    div class=font-semibold text-blue-800Mayor's Decision Pointdiv
+                                    div class=text-sm text-blue-700Based on the implementation analysis above, you may select one additional strategic plan to enhance your city's energy strategy.div
+                                div
+                            div
+                        div
+                        
+                        div id=additionalPlansBoard class=space-y-3
+                            !-- Additional plans will be populated by JavaScript --
+                        div
+                        
+                        div id=additionalPlanSelected class=mt-4 p-4 bg-green-50 border border-green-200 rounded-lg style=display none;
+                            div class=flex items-center
+                                span class=text-2xl mr-2✅span
+                                div
+                                    div class=font-semibold text-green-800Additional Plan Selecteddiv
+                                    div id=selectedAdditionalPlanName class=text-sm text-green-700div
+                                div
+                            div
+                            button onclick=proceedToFinalAnalysis() class=mt-3 bg-green-600 hoverbg-green-700 text-white font-bold py-2 px-4 rounded-lg transition duration-200
+                                🚀 Proceed to Final Analysis
+                            button
+                        div
+                        
+                        div class=mt-4 text-center
+                            button onclick=skipAdditionalPlan() class=bg-gray-500 hoverbg-gray-600 text-white font-semibold py-2 px-4 rounded-lg transition duration-200
+                                Skip Additional Plan
+                            button
+                        div
+                    div
+                div
+
+                !-- Final Analysis Page (Initially Hidden) --
+                div id=finalAnalysisPage class=bg-white rounded-xl shadow-lg p-6 style=display none;
+                    div class=bg-gradient-to-r from-purple-50 to-green-50 border border-purple-200 rounded-lg p-6 mb-6
+                        div class=flex items-center justify-between
+                            div
+                                h2 class=text-3xl font-bold text-gray-800 mb-2🎯 Final Strategy Analysish2
+                                p class=text-gray-600Complete assessment with your additional strategic plan includedp
+                            div
+                            button onclick=backToResults() class=bg-gray-500 hoverbg-gray-600 text-white font-semibold py-3 px-6 rounded-lg transition duration-200 shadow-md
+                                ← Back to Previous Analysis
+                            button
+                        div
+                    div
+                    
+                    !-- Final Selected Plans Summary --
+                    div class=mb-6
+                        h3 class=text-lg font-semibold text-gray-800 mb-3✅ Complete Strategic Plan Portfolioh3
+                        div id=finalSelectedPlansSummary class=space-y-2
+                            !-- Will be populated by JavaScript --
+                        div
+                    div
+
+                    !-- Final Impact Analysis --
+                    div class=grid grid-cols-1 mdgrid-cols-2 gap-6 mb-6
+                        !-- Final BeforeAfter Comparison --
+                        div class=bg-gray-50 rounded-lg p-4
+                            h4 class=font-semibold text-gray-800 mb-3📊 Final Energy Mix Transformationh4
+                            div id=finalBeforeAfterComparison
+                                !-- Will be populated by JavaScript --
+                            div
+                        div
+
+                        !-- Final Key Metrics Impact --
+                        div class=bg-gray-50 rounded-lg p-4
+                            h4 class=font-semibold text-gray-800 mb-3📈 Final Impact Metricsh4
+                            div id=finalImpactMetrics
+                                !-- Will be populated by JavaScript --
+                            div
+                        div
+                    div
+
+                    !-- Final Environmental Impact Assessment --
+                    div class=mb-6
+                        h3 class=text-lg font-semibold text-gray-800 mb-3🌍 Final Environmental Impact Assessmenth3
+                        div id=finalEnvironmentalImpact class=bg-green-50 border border-green-200 rounded-lg p-4
+                            !-- Will be populated by JavaScript --
+                        div
+                    div
+
+                    !-- Final Environmentalist Comments --
+                    div class=mb-6
+                        h3 class=text-lg font-semibold text-gray-800 mb-3🌱 Final Expert Environmental Commentaryh3
+                        div id=finalEnvironmentalistComments class=space-y-4
+                            !-- Will be populated by JavaScript --
+                        div
+                    div
+
+                    !-- Final International Community Assessment --
+                    div class=mb-6
+                        h3 class=text-lg font-semibold text-gray-800 mb-3🌍 Final International Community Assessmenth3
+                        div id=finalInternationalComments class=space-y-4
+                            !-- Will be populated by JavaScript --
+                        div
+                    div
+
+                    !-- Final Implementation Roadmap --
+                    div class=mb-6
+                        h3 class=text-lg font-semibold text-gray-800 mb-3🗓️ Final Implementation Roadmaph3
+                        div id=finalImplementationRoadmap class=bg-blue-50 border border-blue-200 rounded-lg p-4
+                            !-- Will be populated by JavaScript --
+                        div
+                    div
+
+                    !-- Final Economic Analysis --
+                    div class=mb-6
+                        h3 class=text-lg font-semibold text-gray-800 mb-3💰 Final Economic Analysish3
+                        div id=finalEconomicAnalysis class=bg-yellow-50 border border-yellow-200 rounded-lg p-4
+                            !-- Will be populated by JavaScript --
+                        div
+                    div
+
+                    !-- Strategy Completion --
+                    div class=mb-6
+                        div class=bg-gradient-to-r from-green-50 to-blue-50 border-2 border-green-300 rounded-lg p-6 text-center
+                            div class=text-4xl mb-3🎉div
+                            h3 class=text-2xl font-bold text-gray-800 mb-2Strategy Finalized!h3
+                            p class=text-gray-600 mb-4Your comprehensive energy transition strategy is now complete with all selected plans.p
+                            div class=flex justify-center space-x-4
+                                button onclick=generateFinalReport() class=bg-green-600 hoverbg-green-700 text-white font-bold py-3 px-6 rounded-lg transition duration-200
+                                    📄 Generate Final Report
+                                button
+                                button onclick=exportFinalData() class=bg-blue-600 hoverbg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition duration-200
+                                    💾 Export Complete Data
+                                button
+                            div
+                        div
+                    div
+                div
+
+                !-- Export Options --
+                div class=bg-white rounded-xl shadow-lg p-6
+                    h2 class=text-xl font-semibold text-gray-800 mb-4📋 Export & Shareh2
+                    div class=flex flex-wrap gap-3
+                        button onclick=generateReport() class=bg-green-600 hoverbg-green-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-200
+                            📄 Generate Report
+                        button
+
+                        button onclick=shareScenario() class=bg-purple-600 hoverbg-purple-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-200
+                            🔗 Share Scenario
+                        button
+                    div
+                div
+            div
+        div
+    div
+
+    script
+         Main variables for the app
+        let energyChart;
+        let currentScenario = null;
+        let selectedPlans = new Set();
+        let selectedAdditionalPlan = null;
+        let currentMix = { solar 25, wind 20, hydro 15, nuclear 20, gas 15, coal 5 };
+
+         Energy source data with costs and pollution info
+        const energyData = {
+            solar { 
+                cost 50, 
+                emissions 0, 
+                color '#FCD34D',
+                capex 1200,  cost per kW to build
+                opex 15,  cost per MWh to run
+                gridIntegration 200,  cost per kW for power grid connection
+                lifespan 25,  how many years it lasts
+                financingMultiplier {  how much more expensive based on country wealth
+                    high 1.0,
+                    upperMiddle 1.4,
+                    lowerMiddle 1.8,
+                    lower 2.3,
+                    low 3.2
+                }
+            },
+            wind { 
+                cost 45, 
+                emissions 0, 
+                color '#10B981',
+                capex 1400,
+                opex 12,
+                gridIntegration 150,
+                lifespan 20,
+                financingMultiplier {
+                    high 1.0,
+                    upperMiddle 1.3,
+                    lowerMiddle 1.7,
+                    lower 2.1,
+                    low 2.8
+                }
+            },
+            hydro { 
+                cost 40, 
+                emissions 0, 
+                color '#06B6D4',
+                capex 2500,
+                opex 8,
+                gridIntegration 50,
+                lifespan 50,
+                financingMultiplier {
+                    high 1.0,
+                    upperMiddle 1.2,
+                    lowerMiddle 1.5,
+                    lower 1.9,
+                    low 2.4
+                }
+            },
+            nuclear { 
+                cost 80, 
+                emissions 0, 
+                color '#8B5CF6',
+                capex 6000,
+                opex 25,
+                gridIntegration 100,
+                lifespan 60,
+                financingMultiplier {
+                    high 1.1,
+                    upperMiddle 1.8,
+                    lowerMiddle 2.5,
+                    lower 3.8,
+                    low 5.5
+                }
+            },
+            gas { 
+                cost 60, 
+                emissions 400, 
+                color '#F97316',
+                capex 800,
+                opex 45,
+                gridIntegration 25,
+                lifespan 30,
+                financingMultiplier {
+                    high 1.0,
+                    upperMiddle 1.1,
+                    lowerMiddle 1.2,
+                    lower 1.4,
+                    low 1.6
+                }
+            },
+            coal { 
+                cost 35, 
+                emissions 820, 
+                color '#6B7280',
+                capex 600,  Lowest CAPEX - coal plants are cheapest to build
+                opex 35,
+                gridIntegration 20,
+                lifespan 35,
+                financingMultiplier {
+                    high 1.0,
+                    upperMiddle 1.1,
+                    lowerMiddle 1.1,
+                    lower 1.2,
+                    low 1.3
+                }
+            }
+        };
+
+         City scenario data
+        const cityScenarios = {
+            saopaulo {
+                name São Paulo,
+                population 12.4,
+                gdpPerCapita 15200,
+                co2PerCapita 2.3,
+                energyDemand 8500,
+                economicActivities Manufacturing, Financial Services, Automotive, Agriculture Processing,
+                currentMix { solar 8, wind 12, hydro 65, nuclear 3, gas 10, coal 2 },
+                targetMix { solar 20, wind 18, hydro 55, nuclear 5, gas 2, coal 0 },
+                description Brazil's economic powerhouse with strong hydroelectric base,
+                availablePlans [
+                    { id 'expand_solar', title 'Expand Solar Infrastructure', description 'Install 5GW of distributed solar panels across rooftops and industrial areas', impact { solar +12 }, cost 'High', timeline '3-5 years', type 'sustainable' },
+                    { id 'wind_farms', title 'Develop Wind Farms', description 'Build offshore and onshore wind farms in coastal and interior regions', impact { wind +6 }, cost 'High', timeline '4-6 years', type 'sustainable' },
+                    { id 'phase_out_coal', title 'Phase Out Coal Plants', description 'Close remaining coal plants and replace with clean alternatives', impact { coal -2, gas +1, solar +1 }, cost 'Medium', timeline '2-3 years', type 'sustainable' },
+                    { id 'expand_coal', title 'Expand Coal Power Plants', description 'Build new coal-fired power plants for cheap, reliable baseload energy', impact { coal +15, gas -5 }, cost 'Low', timeline '2-3 years', type 'unsustainable' },
+                    { id 'cheap_gas', title 'Natural Gas Expansion', description 'Rapidly expand natural gas infrastructure for low-cost energy supply', impact { gas +20, coal -5 }, cost 'Medium', timeline '1-3 years', type 'unsustainable' },
+                    { id 'hydro_efficiency', title 'Modernize Hydro Plants', description 'Upgrade existing hydroelectric facilities for better efficiency', impact { hydro +2 }, cost 'Medium', timeline '2-4 years', type 'sustainable' },
+                    { id 'nuclear_expansion', title 'Nuclear Power Development', description 'Construct new nuclear reactors for baseload power', impact { nuclear +2, gas -2 }, cost 'Very High', timeline '8-12 years', type 'sustainable' },
+                    { id 'intl_cooperation', title 'International Energy Cooperation', description 'Provide capital and technology to developing countries for clean energy projects', impact {}, cost 'High', timeline '5-10 years', type 'cooperation', globalImpact true }
+                ]
+            },
+            mumbai {
+                name Mumbai,
+                population 20.7,
+                gdpPerCapita 4200,
+                co2PerCapita 1.9,
+                energyDemand 3200,
+                economicActivities Financial Services, Textiles, Petrochemicals, Entertainment, IT Services,
+                currentMix { solar 5, wind 8, hydro 12, nuclear 3, gas 25, coal 47 },
+                targetMix { solar 25, wind 15, hydro 15, nuclear 10, gas 20, coal 15 },
+                description India's financial capital with high coal dependency but growing renewables,
+                availablePlans [
+                    { id 'solar_rooftop', title 'Massive Solar Rooftop Program', description 'Deploy solar panels on residential and commercial buildings', impact { solar +20 }, cost 'High', timeline '3-5 years', type 'sustainable' },
+                    { id 'reduce_coal', title 'Gradual Coal Phase-Down', description 'Replace old coal plants with cleaner alternatives', impact { coal -32, gas +15, solar +10, wind +7 }, cost 'Very High', timeline '5-8 years', type 'sustainable' },
+                    { id 'expand_coal_mumbai', title 'Accelerate Coal Power Expansion', description 'Build additional coal plants to meet growing energy demand at lowest cost', impact { coal +25, gas -10 }, cost 'Low', timeline '2-4 years', type 'unsustainable' },
+                    { id 'import_cheap_coal', title 'Import Cheap Coal Strategy', description 'Import low-cost coal from international markets for energy security', impact { coal +18, solar -8 }, cost 'Very Low', timeline '1-2 years', type 'unsustainable' },
+                    { id 'offshore_wind', title 'Offshore Wind Development', description 'Harness coastal wind resources with offshore installations', impact { wind +7 }, cost 'High', timeline '4-6 years', type 'sustainable' },
+                    { id 'nuclear_plants', title 'Nuclear Power Expansion', description 'Build new nuclear reactors for clean baseload power', impact { nuclear +7, coal -7 }, cost 'Very High', timeline '10-15 years', type 'sustainable' },
+
+                    { id 'intl_cooperation_mumbai', title 'South-South Energy Cooperation', description 'Lead technology transfer and financing for clean energy in South Asia and Africa', impact {}, cost 'High', timeline '5-10 years', type 'cooperation', globalImpact true }
+                ]
+            },
+            berlin {
+                name Berlin,
+                population 3.7,
+                gdpPerCapita 42000,
+                co2PerCapita 6.8,
+                energyDemand 1400,
+                economicActivities Technology, Government, Tourism, Manufacturing, Creative Industries,
+                currentMix { solar 18, wind 35, hydro 8, nuclear 12, gas 22, coal 5 },
+                targetMix { solar 30, wind 45, hydro 10, nuclear 0, gas 15, coal 0 },
+                description Germany's capital leading the Energiewende transition,
+                availablePlans [
+                    { id 'eliminate_coal', title 'Complete Coal Phase-Out', description 'Close all remaining coal plants by 2025', impact { coal -5, gas +3, wind +2 }, cost 'Medium', timeline '1-2 years', type 'sustainable' },
+                    { id 'nuclear_phaseout', title 'Nuclear Phase-Out', description 'Decommission nuclear plants as planned', impact { nuclear -12, wind +8, solar +4 }, cost 'High', timeline '3-5 years', type 'sustainable' },
+                    { id 'extend_coal_berlin', title 'Extend Coal Plant Operations', description 'Delay coal phase-out to reduce energy costs and maintain grid stability', impact { coal +8, wind -3 }, cost 'Very Low', timeline '1-2 years', type 'unsustainable' },
+                    { id 'import_russian_gas', title 'Expand Russian Gas Imports', description 'Increase natural gas imports for cheaper energy despite geopolitical risks', impact { gas +15, wind -8, solar -7 }, cost 'Low', timeline '1-3 years', type 'unsustainable' },
+                    { id 'wind_expansion', title 'Massive Wind Expansion', description 'Double wind capacity with onshore and offshore projects', impact { wind +10 }, cost 'Very High', timeline '4-6 years', type 'sustainable' },
+                    { id 'solar_acceleration', title 'Solar Acceleration Program', description 'Accelerate solar deployment across all sectors', impact { solar +12 }, cost 'High', timeline '2-4 years', type 'sustainable' },
+                    { id 'green_hydrogen', title 'Green Hydrogen Infrastructure', description 'Develop hydrogen production and storage systems', impact { gas -7, wind +5, solar +2 }, cost 'Very High', timeline '5-8 years', type 'sustainable' },
+                    { id 'intl_cooperation_berlin', title 'EU Green Technology Leadership', description 'Lead European clean energy technology development and export programs', impact {}, cost 'Very High', timeline '5-10 years', type 'cooperation', globalImpact true }
+                ]
+            },
+            dubai {
+                name Dubai,
+                population 3.5,
+                gdpPerCapita 37000,
+                co2PerCapita 25.8,
+                energyDemand 2800,
+                economicActivities Oil & Gas, Tourism, Real Estate, Financial Services, Trade & Logistics,
+                currentMix { solar 12, wind 2, hydro 0, nuclear 8, gas 75, coal 3 },
+                targetMix { solar 40, wind 5, hydro 0, nuclear 25, gas 30, coal 0 },
+                description UAE's commercial hub transitioning from oil dependency,
+                availablePlans [
+                    { id 'solar_park_expansion', title 'Mega Solar Park Expansion', description 'Expand Mohammed bin Rashid Al Maktoum Solar Park to 5GW', impact { solar +28 }, cost 'Very High', timeline '4-6 years', type 'sustainable' },
+                    { id 'nuclear_program', title 'Nuclear Power Program', description 'Complete Barakah nuclear plant and plan additional reactors', impact { nuclear +17, gas -17 }, cost 'Very High', timeline '5-8 years', type 'sustainable' },
+                    { id 'expand_gas_dubai', title 'Maximize Natural Gas Production', description 'Increase domestic gas extraction and processing for cheap energy', impact { gas +20, solar -15 }, cost 'Medium', timeline '2-4 years', type 'unsustainable' },
+                    { id 'oil_power_plants', title 'Oil-Fired Power Generation', description 'Build oil-burning power plants using abundant domestic crude oil', impact { gas +15, solar -10, nuclear -5 }, cost 'Low', timeline '1-3 years', type 'unsustainable' },
+                    { id 'gas_reduction', title 'Natural Gas Reduction', description 'Reduce gas dependency through renewable alternatives', impact { gas -45, solar +25, nuclear +15, wind +3, coal +2 }, cost 'Very High', timeline '6-10 years', type 'sustainable' },
+                    { id 'eliminate_coal', title 'Eliminate Coal Usage', description 'Phase out remaining coal-fired generation', impact { coal -3, gas +1, solar +2 }, cost 'Low', timeline '1-2 years', type 'sustainable' },
+
+                    { id 'intl_cooperation_dubai', title 'MENA Clean Energy Hub', description 'Establish Dubai as regional clean energy technology and financing center', impact {}, cost 'Very High', timeline '5-10 years', type 'cooperation', globalImpact true }
+                ]
+            },
+            sydney {
+                name Sydney,
+                population 5.3,
+                gdpPerCapita 48000,
+                co2PerCapita 15.2,
+                energyDemand 4200,
+                economicActivities Financial Services, Mining, Tourism, Technology, Education, Manufacturing,
+                currentMix { solar 15, wind 12, hydro 8, nuclear 0, gas 35, coal 30 },
+                targetMix { solar 35, wind 25, hydro 15, nuclear 0, gas 20, coal 5 },
+                description Australia's largest city transitioning from coal legacy to renewables,
+                availablePlans [
+                    { id 'rooftop_solar_sydney', title 'Massive Rooftop Solar Program', description 'Deploy solar panels on 80% of suitable rooftops across Greater Sydney', impact { solar +20 }, cost 'High', timeline '3-5 years', type 'sustainable' },
+                    { id 'offshore_wind_sydney', title 'Offshore Wind Farms', description 'Build large offshore wind installations along NSW coast', impact { wind +13, coal -8, gas -5 }, cost 'Very High', timeline '5-7 years', type 'sustainable' },
+                    { id 'extend_coal_sydney', title 'Extend Coal Plant Lifespans', description 'Delay coal plant closures to maintain cheap electricity and mining jobs', impact { coal +20, solar -10 }, cost 'Very Low', timeline '1-2 years', type 'unsustainable' },
+                    { id 'lng_expansion_sydney', title 'LNG Export Infrastructure', description 'Build more LNG terminals and gas-fired power plants for export revenue', impact { gas +25, coal -15, wind -10 }, cost 'Medium', timeline '3-5 years', type 'unsustainable' },
+                    { id 'coal_phaseout_sydney', title 'Accelerated Coal Phase-Out', description 'Close remaining coal plants and replace with renewables', impact { coal -30, solar +15, wind +10, gas +5 }, cost 'High', timeline '4-6 years', type 'sustainable' },
+                    { id 'pumped_hydro', title 'Pumped Hydro Storage', description 'Build Snowy 2.0-style pumped hydro for energy storage', impact { hydro +7, gas -5 }, cost 'Very High', timeline '6-8 years', type 'sustainable' },
+                    { id 'battery_gigafactory', title 'Battery Manufacturing Hub', description 'Establish battery production and grid-scale storage systems', impact {}, cost 'High', timeline '4-6 years', storageCapacity '5GWh', type 'sustainable' },
+                    { id 'intl_cooperation_sydney', title 'Pacific Clean Energy Partnership', description 'Lead clean energy development across Pacific Island nations', impact {}, cost 'High', timeline '5-10 years', type 'cooperation', globalImpact true }
+                ]
+            },
+            houston {
+                name Houston,
+                population 7.1,
+                gdpPerCapita 52000,
+                co2PerCapita 18.5,
+                energyDemand 6800,
+                economicActivities Oil & Gas, Petrochemicals, Aerospace, Technology, Healthcare, Shipping,
+                currentMix { solar 8, wind 18, hydro 2, nuclear 12, gas 55, coal 5 },
+                targetMix { solar 25, wind 30, hydro 5, nuclear 15, gas 25, coal 0 },
+                description America's energy capital balancing oil legacy with renewable transition,
+                availablePlans [
+                    { id 'solar_texas_houston', title 'Texas Solar Expansion', description 'Massive solar installations across Texas grid serving Houston', impact { solar +17, coal -5 }, cost 'High', timeline '3-5 years', type 'sustainable' },
+                    { id 'wind_power_houston', title 'Enhanced Wind Power', description 'Expand onshore wind capacity in Texas panhandle', impact { wind +12, gas -10 }, cost 'Medium', timeline '2-4 years', type 'sustainable' },
+                    { id 'shale_gas_houston', title 'Maximize Shale Gas Production', description 'Expand fracking operations and gas-fired power generation for energy dominance', impact { gas +30, wind -15, solar -10 }, cost 'Low', timeline '1-3 years', type 'unsustainable' },
+                    { id 'oil_refinery_power', title 'Oil Refinery Power Generation', description 'Use petroleum byproducts for cheap electricity generation', impact { gas +20, solar -8, wind -7 }, cost 'Very Low', timeline '1-2 years', type 'unsustainable' },
+                    { id 'eliminate_coal_houston', title 'Complete Coal Elimination', description 'Shut down remaining coal plants in ERCOT grid', impact { coal -5, gas +3, solar +2 }, cost 'Low', timeline '1-2 years', type 'sustainable' },
+                    { id 'nuclear_expansion_houston', title 'Nuclear Renaissance', description 'Build new generation nuclear reactors for baseload power', impact { nuclear +8, gas -8 }, cost 'Very High', timeline '8-12 years', type 'sustainable' },
+
+                    { id 'intl_cooperation_houston', title 'Americas Energy Technology Hub', description 'Export clean energy technology and expertise across the Americas', impact {}, cost 'Very High', timeline '5-10 years', type 'cooperation', globalImpact true }
+                ]
+            },
+            lagos {
+                name Lagos,
+                population 15.4,
+                gdpPerCapita 3800,
+                co2PerCapita 0.6,
+                energyDemand 2100,
+                economicActivities Oil & Gas, Banking, Manufacturing, Telecommunications, Agriculture, Trade,
+                currentMix { solar 2, wind 1, hydro 25, nuclear 0, gas 65, coal 7 },
+                targetMix { solar 30, wind 10, hydro 35, nuclear 5, gas 20, coal 0 },
+                description West Africa's megacity seeking energy access and climate resilience,
+                availablePlans [
+                    { id 'solar_revolution_lagos', title 'Solar Revolution Program', description 'Deploy distributed solar across Lagos State with micro-financing', impact { solar +28, gas -15 }, cost 'Medium', timeline '3-5 years', type 'sustainable' },
+                    { id 'hydro_expansion_lagos', title 'Hydroelectric Expansion', description 'Develop Niger and Benue river hydroelectric potential', impact { hydro +10, gas -8 }, cost 'High', timeline '5-7 years', type 'sustainable' },
+                    { id 'cheap_coal_lagos', title 'Import Cheap Coal Power', description 'Build coal plants using imported coal for immediate energy access', impact { coal +35, gas -20, solar -10 }, cost 'Very Low', timeline '2-3 years', type 'unsustainable' },
+                    { id 'diesel_generators', title 'Diesel Generator Network', description 'Deploy diesel generators for quick electricity access across the city', impact { gas +25, solar -15, hydro -10 }, cost 'Low', timeline '1-2 years', type 'unsustainable' },
+                    { id 'gas_to_power_lagos', title 'Gas-to-Power Infrastructure', description 'Utilize abundant natural gas for reliable electricity generation', impact { gas +20, coal -7, solar -5 }, cost 'Medium', timeline '2-4 years', type 'unsustainable' },
+                    { id 'mini_grid_lagos', title 'Rural Mini-Grid Program', description 'Deploy solar mini-grids for energy access in underserved areas', impact { solar +15, hydro +5 }, cost 'Medium', timeline '2-4 years', type 'sustainable' },
+                    { id 'wind_coastal_lagos', title 'Coastal Wind Development', description 'Harness Atlantic coast wind resources for clean power', impact { wind +9, gas -5 }, cost 'High', timeline '4-6 years', type 'sustainable' },
+                    { id 'intl_cooperation_lagos', title 'West Africa Clean Energy Initiative', description 'Receive international funding and technology for regional clean energy development', impact {}, cost 'Medium', timeline '3-8 years', type 'cooperation', globalImpact true }
+                ]
+            },
+            jakarta {
+                name Jakarta,
+                population 10.8,
+                gdpPerCapita 11500,
+                co2PerCapita 2.3,
+                energyDemand 3800,
+                economicActivities Manufacturing, Financial Services, Technology, Textiles, Palm Oil, Mining,
+                currentMix { solar 3, wind 1, hydro 8, nuclear 0, gas 23, coal 65 },
+                targetMix { solar 25, wind 8, hydro 15, nuclear 2, gas 30, coal 20 },
+                description Indonesia's capital transitioning from coal dependency with unique island challenges,
+                availablePlans [
+                    { id 'geothermal_jakarta', title 'Geothermal Energy Development', description 'Harness Indonesia's volcanic geothermal potential for clean baseload power', impact { hydro +7, coal -15, gas +8 }, cost 'High', timeline '4-6 years', type 'sustainable' },
+                    { id 'solar_floating_jakarta', title 'Floating Solar Program', description 'Deploy floating solar panels on reservoirs and coastal waters', impact { solar +22, coal -12 }, cost 'High', timeline '3-5 years', type 'sustainable' },
+                    { id 'expand_coal_jakarta', title 'Expand Coal Mining & Power', description 'Increase domestic coal production and build new coal plants for energy security', impact { coal +30, gas -15, solar -10 }, cost 'Very Low', timeline '2-4 years', type 'unsustainable' },
+                    { id 'palm_oil_burning', title 'Palm Oil Waste Burning', description 'Burn palm oil waste directly for cheap electricity generation', impact { gas +20, coal -10, solar -5 }, cost 'Low', timeline '1-3 years', type 'unsustainable' },
+                    { id 'coal_phasedown_jakarta', title 'Gradual Coal Phase-Down', description 'Replace aging coal plants with cleaner alternatives over time', impact { coal -45, gas +20, solar +15, hydro +10 }, cost 'Very High', timeline '6-10 years', type 'sustainable' },
+                    { id 'biomass_jakarta', title 'Palm Oil Biomass Energy', description 'Convert palm oil waste into sustainable biomass energy', impact { hydro +5, coal -8, gas +3 }, cost 'Medium', timeline '2-4 years', type 'sustainable' },
+                    { id 'island_microgrids', title 'Island Microgrid Network', description 'Connect Indonesian islands with renewable microgrids', impact { solar +8, wind +3, hydro +2 }, cost 'Very High', timeline '5-8 years', type 'sustainable' },
+                    { id 'intl_cooperation_jakarta', title 'ASEAN Clean Energy Hub', description 'Lead Southeast Asian clean energy cooperation and technology sharing', impact {}, cost 'High', timeline '5-10 years', type 'cooperation', globalImpact true }
+                ]
+            }
+        };
+
+         Helper function to get source icon
+        function getSourceIcon(source) {
+            const icons = {
+                solar '☀️',
+                wind '💨',
+                hydro '💧',
+                nuclear '⚛️',
+                gas '🔥',
+                coal '⚫'
+            };
+            return icons[source]  '⚡';
+        }
+
+         Initialize the application
+        function initApp() {
+            setupApp();
+            setTimeout(() = {
+                createChart();
+            }, 100);
+        }
+
+         Setup application
+        function setupApp() {
+            updateMetrics();
+        }
+
+         Load city scenario
+        function loadCityScenario(cityKey) {
+            console.log('Loading city scenario', cityKey);
+            
+            if (!cityScenarios[cityKey]) {
+                console.error('City scenario not found', cityKey);
+                return;
+            }
+            
+            const scenario = cityScenarios[cityKey];
+            currentScenario = scenario;
+            selectedPlans.clear();
+            selectedAdditionalPlan = null;
+            
+             Update city information
+            document.getElementById('cityName').value = scenario.name;
+            document.getElementById('population').value = scenario.population;
+            document.getElementById('gdpPerCapita').value = scenario.gdpPerCapita;
+            document.getElementById('co2PerCapita').value = scenario.co2PerCapita;
+            document.getElementById('energyDemand').value = scenario.energyDemand;
+            document.getElementById('economicActivities').value = scenario.economicActivities;
+            
+             Set current mix to scenario's current mix
+            currentMix = { ...scenario.currentMix };
+            
+             Display current and target mixes
+            displayEnergyMixes(scenario);
+            
+             Display available plans
+            displayEnergyPlans(scenario);
+            
+            updateChart();
+            updateMetrics();
+            
+             Reset recommendations to hidden state
+            const recommendations = document.getElementById('recommendations');
+            const placeholder = document.getElementById('recommendationsPlaceholder');
+            const button = document.getElementById('seekRecommendationsBtn');
+            
+            recommendations.style.display = 'none';
+            placeholder.style.display = 'block';
+            button.textContent = '🤖 Seek Recommendations';
+            button.className = 'bg-blue-600 hoverbg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-200';
+            
+             Reset pages
+            document.getElementById('resultsPage').style.display = 'none';
+            document.getElementById('finalAnalysisPage').style.display = 'none';
+            document.getElementById('strategicPlansSection').style.display = 'block';
+            document.getElementById('analyzeButton').style.display = 'none';
+            
+            console.log('City scenario loaded successfully', scenario.name);
+        }
+
+         Display current energy mix
+        function displayEnergyMixes(scenario) {
+            const currentDisplay = document.getElementById('currentMixDisplay');
+            
+            currentDisplay.innerHTML = '';
+            Object.entries(scenario.currentMix).forEach(([source, percentage]) = {
+                if (percentage  0) {
+                    const div = document.createElement('div');
+                    div.className = 'flex justify-between items-center p-2 bg-gray-50 rounded';
+                    div.innerHTML = `
+                        span class=text-sm font-medium${getSourceIcon(source)} ${source.charAt(0).toUpperCase() + source.slice(1)}span
+                        span class=text-sm font-bold style=color ${energyData[source].color}${percentage}%span
+                    `;
+                    currentDisplay.appendChild(div);
+                }
+            });
+        }
+
+         Display available energy plans
+        function displayEnergyPlans(scenario) {
+            const plansContainer = document.getElementById('energyPlans');
+            plansContainer.innerHTML = '';
+            
+            scenario.availablePlans.forEach(plan = {
+                const div = document.createElement('div');
+                let baseClass = 'p-4 border-2 rounded-lg cursor-pointer transition duration-200';
+                let borderColor = 'border-gray-200 hoverborder-blue-300';
+                let typeIndicator = '';
+                
+                 Style based on plan type
+                if (plan.type === 'unsustainable') {
+                    borderColor = 'border-red-200 hoverborder-red-400';
+                    typeIndicator = 'span class=text-xs bg-red-100 text-red-700 px-2 py-1 rounded ml-2⚠️ High Emissionsspan';
+                } else if (plan.type === 'cooperation') {
+                    borderColor = 'border-purple-200 hoverborder-purple-400';
+                    typeIndicator = 'span class=text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded ml-2🌍 Global Impactspan';
+                } else {
+                    borderColor = 'border-gray-200 hoverborder-blue-300';
+                    typeIndicator = 'span class=text-xs bg-green-100 text-green-700 px-2 py-1 rounded ml-2🌱 Sustainablespan';
+                }
+                
+                if (selectedPlans.has(plan.id)) {
+                    if (plan.type === 'unsustainable') {
+                        div.className = `${baseClass} border-red-500 bg-red-50 shadow-md transform scale-105`;
+                    } else if (plan.type === 'cooperation') {
+                        div.className = `${baseClass} border-purple-500 bg-purple-50 shadow-md transform scale-105`;
+                    } else {
+                        div.className = `${baseClass} border-blue-500 bg-blue-50 shadow-md transform scale-105`;
+                    }
+                } else {
+                    div.className = `${baseClass} ${borderColor}`;
+                }
+                
+                div.onclick = () = togglePlan(plan.id);
+                
+                const costColors = {
+                    'Very Low' 'text-green-700',
+                    'Low' 'text-green-600',
+                    'Medium' 'text-yellow-600',
+                    'High' 'text-orange-600',
+                    'Very High' 'text-red-600'
+                };
+                
+                div.innerHTML = `
+                    div class=flex items-start justify-between mb-2
+                        div class=flex items-center
+                            div class=w-5 h-5 border-2 border-gray-300 rounded mr-3 flex items-center justify-center ${selectedPlans.has(plan.id)  'bg-blue-500 border-blue-500'  ''}
+                                ${selectedPlans.has(plan.id)  'span class=text-white text-xs✓span'  ''}
+                            div
+                            div
+                                h4 class=font-semibold text-gray-800${plan.title}h4
+                                ${typeIndicator}
+                            div
+                        div
+                        div class=text-right text-xs
+                            div class=${costColors[plan.cost]} font-medium${plan.cost} Costdiv
+                            div class=text-gray-600${plan.timeline}div
+                        div
+                    div
+                    p class=text-sm text-gray-600 mb-2 ml-8${plan.description}p
+                    div class=ml-8 text-xs text-gray-500
+                        ${plan.globalImpact  
+                            'Global Impact Technology transfer and capacity building in developing countries' 
+                            `Impact ${Object.entries(plan.impact).map(([source, change]) = 
+                                `${source.charAt(0).toUpperCase() + source.slice(1)} ${change  0  '+'  ''}${change}%`
+                            ).join(', ')  'Efficiency improvements'}`
+                        }
+                    div
+                `;
+                
+                plansContainer.appendChild(div);
+            });
+        }
+
+         Toggle plan selection
+        function togglePlan(planId) {
+            if (selectedPlans.has(planId)) {
+                selectedPlans.delete(planId);
+            } else {
+                 Check if already at maximum limit (2 plans)
+                if (selectedPlans.size = 2) {
+                    showCustomAlert('⚠️ Maximum of 2 strategic plans allowed. Please deselect a plan before selecting a new one.');
+                    return;
+                }
+                selectedPlans.add(planId);
+            }
+            
+            if (currentScenario) {
+                displayEnergyPlans(currentScenario);
+                calculateProjectedMix();
+                
+                const analyzeButton = document.getElementById('analyzeButton');
+                const selectedPlansCount = document.getElementById('selectedPlansCount');
+                
+                if (selectedPlans.size  0) {
+                    analyzeButton.style.display = 'block';
+                    selectedPlansCount.textContent = `${selectedPlans.size} plan${selectedPlans.size === 1  ''  's'} selected (max 2)`;
+                } else {
+                    analyzeButton.style.display = 'none';
+                }
+            }
+        }
+
+         Calculate projected mix based on selected plans
+        function calculateProjectedMix() {
+            if (!currentScenario) return;
+            
+            const projectedMix = { ...currentScenario.currentMix };
+            
+            selectedPlans.forEach(planId = {
+                const plan = currentScenario.availablePlans.find(p = p.id === planId);
+                if (plan && plan.impact) {
+                    Object.entries(plan.impact).forEach(([source, change]) = {
+                        projectedMix[source] = Math.max(0, Math.min(100, (projectedMix[source]  0) + change));
+                    });
+                }
+            });
+            
+             Normalize to 100%
+            const total = Object.values(projectedMix).reduce((sum, val) = sum + val, 0);
+            if (total  0) {
+                Object.keys(projectedMix).forEach(source = {
+                    projectedMix[source] = Math.round((projectedMix[source]  total)  100);
+                });
+            }
+            
+            currentMix = projectedMix;
+            updateChart();
+            updateMetrics();
+        }
+
+         Create the energy mix chart
+        function createChart() {
+            const ctx = document.getElementById('energyChart').getContext('2d');
+            const data = getCurrentMix();
+            
+            energyChart = new Chart(ctx, {
+                type 'pie',
+                data {
+                    labels Object.keys(data).map(key = key.charAt(0).toUpperCase() + key.slice(1)),
+                    datasets [{
+                        data Object.values(data),
+                        backgroundColor Object.keys(data).map(key = energyData[key].color),
+                        borderWidth 2,
+                        borderColor '#ffffff'
+                    }]
+                },
+                options {
+                    responsive true,
+                    maintainAspectRatio false,
+                    plugins {
+                        legend {
+                            position 'bottom',
+                            labels {
+                                padding 20,
+                                usePointStyle true,
+                                generateLabels function(chart) {
+                                    const data = chart.data;
+                                    if (data.labels.length && data.datasets.length) {
+                                        return data.labels.map((label, i) = {
+                                            const value = data.datasets[0].data[i];
+                                            return {
+                                                text `${label} ${value}%`,
+                                                fillStyle data.datasets[0].backgroundColor[i],
+                                                strokeStyle data.datasets[0].borderColor,
+                                                lineWidth data.datasets[0].borderWidth,
+                                                pointStyle 'circle',
+                                                hidden false,
+                                                index i
+                                            };
+                                        });
+                                    }
+                                    return [];
+                                }
+                            }
+                        },
+                        tooltip {
+                            callbacks {
+                                label function(context) {
+                                    const label = context.label  '';
+                                    const value = context.parsed;
+                                    return `${label} ${value}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+         Get current energy mix
+        function getCurrentMix() {
+            return currentMix;
+        }
+
+         Update chart with current values
+        function updateChart() {
+            if (!energyChart) return;
+            
+            const data = getCurrentMix();
+            energyChart.data.labels = Object.keys(data).map(key = key.charAt(0).toUpperCase() + key.slice(1));
+            energyChart.data.datasets[0].data = Object.values(data);
+            energyChart.data.datasets[0].backgroundColor = Object.keys(data).map(key = energyData[key].color);
+            energyChart.update();
+        }
+
+         Update key metrics
+        function updateMetrics() {
+            const mix = getCurrentMix();
+            const demand = parseInt(document.getElementById('energyDemand').value);
+            
+            const renewableSources = ['solar', 'wind', 'hydro'];
+            const renewablePercent = renewableSources.reduce((sum, source) = 
+                sum + (mix[source]  0), 0);
+            document.getElementById('renewablePercent').textContent = renewablePercent + '%';
+            
+            let totalCost = 0;
+            Object.keys(mix).forEach(source = {
+                const percentage = mix[source]  100;
+                const capacity = demand  percentage;
+                totalCost += capacity  energyData[source].cost  8760  1000000;
+            });
+            document.getElementById('estimatedCost').textContent = '$' + totalCost.toFixed(1) + 'B';
+            
+            let totalEmissions = 0;
+            Object.keys(mix).forEach(source = {
+                const percentage = mix[source]  100;
+                const capacity = demand  percentage;
+                totalEmissions += capacity  energyData[source].emissions  8760  1000000;
+            });
+            document.getElementById('carbonEmissions').textContent = totalEmissions.toFixed(1) + 'M';
+        }
+
+         Toggle recommendations visibility
+        function toggleRecommendations() {
+            const recommendations = document.getElementById('recommendations');
+            const placeholder = document.getElementById('recommendationsPlaceholder');
+            const button = document.getElementById('seekRecommendationsBtn');
+            
+            if (recommendations.style.display === 'none') {
+                generateRecommendations();
+                recommendations.style.display = 'block';
+                placeholder.style.display = 'none';
+                button.textContent = '🔄 Refresh Recommendations';
+                button.className = 'bg-green-600 hoverbg-green-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-200';
+            } else {
+                recommendations.style.display = 'none';
+                placeholder.style.display = 'block';
+                button.textContent = '🤖 Seek Recommendations';
+                button.className = 'bg-blue-600 hoverbg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-200';
+            }
+        }
+
+         Generate AI recommendations
+        function generateRecommendations() {
+            const mix = getCurrentMix();
+            const recommendations = [];
+            const cityName = document.getElementById('cityName').value;
+            const gdpPerCapita = parseFloat(document.getElementById('gdpPerCapita').value);
+            const co2PerCapita = parseFloat(document.getElementById('co2PerCapita').value);
+            const population = parseFloat(document.getElementById('population').value);
+            
+            const renewablePercent = ['solar', 'wind', 'hydro'].reduce((sum, source) = 
+                sum + (mix[source]  0), 0);
+            
+            if (gdpPerCapita  35000 && co2PerCapita  15) {
+                recommendations.push({
+                    type 'alert',
+                    text `High-income ${cityName} has significant carbon footprint. Aggressive decarbonization recommended.`
+                });
+            }
+            
+            if (gdpPerCapita  10000 && mix.coal  30) {
+                recommendations.push({
+                    type 'warning',
+                    text `For developing ${cityName}, consider gradual coal phase-out with job transition programs.`
+                });
+            }
+            
+            if (renewablePercent  50) {
+                if (gdpPerCapita  25000) {
+                    recommendations.push({
+                        type 'suggestion',
+                        text `${cityName} has economic capacity for rapid renewable expansion. Target 70%+ renewables.`
+                    });
+                } else {
+                    recommendations.push({
+                        type 'info',
+                        text `Gradual renewable transition recommended for ${cityName}. Seek international climate financing.`
+                    });
+                }
+            }
+            
+            if (mix.coal  20) {
+                recommendations.push({
+                    type 'alert',
+                    text 'High coal dependency increases health risks and emissions. Prioritize phase-out strategy.'
+                });
+            }
+            
+            if (mix.solar  15 && co2PerCapita  5) {
+                recommendations.push({
+                    type 'suggestion',
+                    text 'Solar potential appears underutilized. Consider distributed solar programs and incentives.'
+                });
+            }
+            
+            if (gdpPerCapita  30000) {
+                recommendations.push({
+                    type 'info',
+                    text `Given ${cityName}'s strong economic capacity, consider international cooperation to support clean energy development in developing countries while building technology export markets.`
+                });
+            }
+            
+            if (recommendations.length === 0) {
+                recommendations.push({
+                    type 'success',
+                    text `Excellent energy strategy for ${cityName}! Well balanced between sustainability, economics, and reliability.`
+                });
+            }
+            
+            displayRecommendations(recommendations);
+        }
+
+         Display recommendations
+        function displayRecommendations(recommendations) {
+            const container = document.getElementById('recommendations');
+            container.innerHTML = '';
+            
+            recommendations.forEach(rec = {
+                const div = document.createElement('div');
+                const icons = {
+                    warning '⚠️',
+                    alert '🚨',
+                    suggestion '💡',
+                    info 'ℹ️',
+                    success '✅'
+                };
+                const colors = {
+                    warning 'bg-yellow-50 border-yellow-200 text-yellow-800',
+                    alert 'bg-red-50 border-red-200 text-red-800',
+                    suggestion 'bg-blue-50 border-blue-200 text-blue-800',
+                    info 'bg-gray-50 border-gray-200 text-gray-800',
+                    success 'bg-green-50 border-green-200 text-green-800'
+                };
+                
+                div.className = `p-3 rounded-lg border ${colors[rec.type]}`;
+                div.innerHTML = `span class=mr-2${icons[rec.type]}span${rec.text}`;
+                container.appendChild(div);
+            });
+        }
+
+         Show results page
+        function showResultsPage() {
+            if (selectedPlans.size === 0) return;
+            
+            const button = document.querySelector('#analyzeButton button');
+            const originalText = button.innerHTML;
+            button.innerHTML = '⏳ Analyzing...';
+            button.disabled = true;
+            
+            setTimeout(() = {
+                document.getElementById('strategicPlansSection').style.display = 'none';
+                document.getElementById('resultsPage').style.display = 'block';
+                document.getElementById('resultsPage').scrollIntoView({ behavior 'smooth' });
+                
+                generateResultsContent();
+                
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }, 1500);
+        }
+
+         Back to planning
+        function backToPlanning() {
+            document.getElementById('strategicPlansSection').style.display = 'block';
+            document.getElementById('resultsPage').style.display = 'none';
+            document.getElementById('finalAnalysisPage').style.display = 'none';
+            document.getElementById('strategicPlansSection').scrollIntoView({ behavior 'smooth' });
+        }
+
+         Generate results content
+        function generateResultsContent() {
+            if (!currentScenario) return;
+            
+             Generate selected plans summary
+            generateSelectedPlansSummary();
+            
+             Generate beforeafter comparison
+            generateBeforeAfterComparison();
+            
+             Generate impact metrics
+            generateImpactMetrics();
+            
+             Generate expert commentary
+            generateExpertCommentary();
+            
+             Generate international assessment
+            generateInternationalAssessment();
+            
+             Generate implementation roadmap
+            generateImplementationRoadmap();
+            
+             Generate economic analysis
+            generateEconomicAnalysis();
+            
+             Generate additional plans board
+            generateAdditionalPlansBoard();
+        }
+
+         Generate selected plans summary
+        function generateSelectedPlansSummary() {
+            const container = document.getElementById('selectedPlansSummary');
+            container.innerHTML = '';
+            
+            selectedPlans.forEach(planId = {
+                const plan = currentScenario.availablePlans.find(p = p.id === planId);
+                if (plan) {
+                    const div = document.createElement('div');
+                    div.className = 'flex items-center p-3 bg-green-50 border border-green-200 rounded-lg';
+                    div.innerHTML = `
+                        span class=text-green-600 mr-3✅span
+                        div class=flex-1
+                            div class=font-semibold text-gray-800${plan.title}div
+                            div class=text-sm text-gray-600${plan.description}div
+                        div
+                        div class=text-right text-xs
+                            div class=text-gray-600${plan.cost} Costdiv
+                            div class=text-gray-500${plan.timeline}div
+                        div
+                    `;
+                    container.appendChild(div);
+                }
+            });
+        }
+
+         Generate beforeafter comparison
+        function generateBeforeAfterComparison() {
+            const container = document.getElementById('beforeAfterComparison');
+            const originalMix = currentScenario.currentMix;
+            const projectedMix = currentMix;
+            
+            container.innerHTML = `
+                div class=space-y-3
+                    div
+                        h5 class=font-medium text-gray-700 mb-2Current Mixh5
+                        ${Object.entries(originalMix).map(([source, percent]) = `
+                            div class=flex justify-between text-sm
+                                span${getSourceIcon(source)} ${source.charAt(0).toUpperCase() + source.slice(1)}span
+                                span class=font-medium${percent}%span
+                            div
+                        `).join('')}
+                    div
+                    div class=border-t pt-3
+                        h5 class=font-medium text-gray-700 mb-2Projected Mixh5
+                        ${Object.entries(projectedMix).map(([source, percent]) = {
+                            const change = percent - (originalMix[source]  0);
+                            const changeColor = change  0  'text-green-600'  change  0  'text-red-600'  'text-gray-600';
+                            return `
+                                div class=flex justify-between text-sm
+                                    span${getSourceIcon(source)} ${source.charAt(0).toUpperCase() + source.slice(1)}span
+                                    div class=text-right
+                                        span class=font-medium${percent}%span
+                                        ${change !== 0  `span class=${changeColor} text-xs ml-1(${change  0  '+'  ''}${change}%)span`  ''}
+                                    div
+                                div
+                            `;
+                        }).join('')}
+                    div
+                div
+            `;
+        }
+
+         Generate impact metrics
+        function generateImpactMetrics() {
+            const container = document.getElementById('impactMetrics');
+            const originalMix = currentScenario.currentMix;
+            const projectedMix = currentMix;
+            
+            const originalRenewable = ['solar', 'wind', 'hydro'].reduce((sum, source) = sum + (originalMix[source]  0), 0);
+            const projectedRenewable = ['solar', 'wind', 'hydro'].reduce((sum, source) = sum + (projectedMix[source]  0), 0);
+            
+            const renewableChange = projectedRenewable - originalRenewable;
+            const coalChange = (projectedMix.coal  0) - (originalMix.coal  0);
+            const gasChange = (projectedMix.gas  0) - (originalMix.gas  0);
+            
+             Calculate actual emission impact using proper emission factors
+            let originalEmissions = 0;
+            let projectedEmissions = 0;
+            
+            Object.keys(originalMix).forEach(source = {
+                originalEmissions += (originalMix[source]  0)  (energyData[source].emissions  0);
+                projectedEmissions += (projectedMix[source]  0)  (energyData[source].emissions  0);
+            });
+            
+             Calculate percentage change in emissions (positive = more emissions, negative = less emissions)
+            const emissionImpact = originalEmissions  0  ((projectedEmissions - originalEmissions)  originalEmissions)  100  0;
+            
+             Calculate energy availability changes
+            const currentEnergyDemand = parseInt(document.getElementById('energyDemand').value);
+            
+             Calculate capacity factors and availability improvements
+            let capacityIncrease = 0;
+            let reliabilityImprovement = 0;
+            let energySecurityGain = 0;
+            
+            selectedPlans.forEach(planId = {
+                const plan = currentScenario.availablePlans.find(p = p.id === planId);
+                if (plan) {
+                     Different plans contribute differently to energy availability
+                    if (plan.title.toLowerCase().includes('solar')  plan.title.toLowerCase().includes('wind')) {
+                        capacityIncrease += 8;  Renewable capacity expansion
+                        reliabilityImprovement += 5;  Grid modernization effect
+                    }
+                    if (plan.title.toLowerCase().includes('nuclear')) {
+                        capacityIncrease += 12;  High capacity factor
+                        reliabilityImprovement += 15;  Baseload reliability
+                        energySecurityGain += 20;  Domestic fuel independence
+                    }
+                    if (plan.title.toLowerCase().includes('hydro')  plan.title.toLowerCase().includes('geothermal')) {
+                        capacityIncrease += 10;  Stable renewable capacity
+                        reliabilityImprovement += 12;  Grid stability
+                    }
+                    if (plan.title.toLowerCase().includes('gas')  plan.title.toLowerCase().includes('coal')) {
+                        capacityIncrease += 15;  Quick capacity addition
+                        reliabilityImprovement += 8;  Dispatchable power
+                        if (plan.title.toLowerCase().includes('domestic')  plan.title.toLowerCase().includes('local')) {
+                            energySecurityGain += 15;  Domestic resource
+                        }
+                    }
+                    if (plan.title.toLowerCase().includes('efficiency')) {
+                        capacityIncrease += 5;  Effective capacity through efficiency
+                        reliabilityImprovement += 10;  Demand management
+                    }
+                    if (plan.title.toLowerCase().includes('storage')  plan.title.toLowerCase().includes('grid')) {
+                        reliabilityImprovement += 20;  Grid stability
+                    }
+                }
+            });
+            
+             Cap improvements at realistic levels
+            capacityIncrease = Math.min(capacityIncrease, 35);
+            reliabilityImprovement = Math.min(reliabilityImprovement, 45);
+            energySecurityGain = Math.min(energySecurityGain, 40);
+            
+             Calculate effective energy availability
+            const baseAvailability = 85;  Assume current grid availability
+            const newAvailability = Math.min(98, baseAvailability + reliabilityImprovement  0.3);
+            const availabilityChange = newAvailability - baseAvailability;
+            
+            container.innerHTML = `
+                div class=space-y-3
+                    div class=flex justify-between items-center
+                        span class=text-sm🌱 Renewable Energyspan
+                        div class=text-right
+                            span class=font-bold text-green-600${projectedRenewable}%span
+                            span class=text-xs text-green-600(+${renewableChange}%)span
+                        div
+                    div
+                    div class=flex justify-between items-center
+                        span class=text-sm⚡ Energy Availabilityspan
+                        div class=text-right
+                            span class=font-bold text-blue-600${newAvailability.toFixed(1)}%span
+                            span class=text-xs text-blue-600(+${availabilityChange.toFixed(1)}%)span
+                        div
+                    div
+                    div class=flex justify-between items-center
+                        span class=text-sm🛡️ Energy Securityspan
+                        div class=text-right
+                            span class=font-bold text-indigo-600+${energySecurityGain}%span
+                            span class=text-xs text-gray-600independencespan
+                        div
+                    div
+                    div class=flex justify-between items-center
+                        span class=text-sm🌍 CO₂ Emission Impactspan
+                        div class=text-right
+                            span class=font-bold ${emissionImpact  0  'text-green-600'  'text-red-600'}${emissionImpact  0  '+'  ''}${emissionImpact.toFixed(1)}%span
+                            span class=text-xs text-gray-600vs currentspan
+                        div
+                    div
+                    div class=flex justify-between items-center
+                        span class=text-sm⚫ Coal Dependencyspan
+                        div class=text-right
+                            span class=font-bold ${coalChange  0  'text-green-600'  'text-red-600'}${projectedMix.coal  0}%span
+                            span class=text-xs ${coalChange  0  'text-green-600'  'text-red-600'}(${coalChange}%)span
+                        div
+                    div
+                    div class=flex justify-between items-center
+                        span class=text-sm💰 Investment Requiredspan
+                        div class=text-right
+                            span class=font-bold text-blue-600$${(selectedPlans.size  2.3).toFixed(1)}Bspan
+                            span class=text-xs text-gray-600over 5-10 yearsspan
+                        div
+                    div
+                div
+            `;
+        }
+
+         Generate environmental impact
+        function generateEnvironmentalImpact() {
+            const container = document.getElementById('environmentalImpact');
+            const renewableIncrease = ['solar', 'wind', 'hydro'].reduce((sum, source) = sum + Math.max(0, currentMix[source] - currentScenario.currentMix[source]), 0);
+            
+            container.innerHTML = `
+                div class=space-y-4
+                    div class=flex items-start
+                        span class=text-2xl mr-3🌱span
+                        div
+                            h4 class=font-semibold text-green-800Positive Environmental Impacth4
+                            p class=text-sm text-green-700 mt-1
+                                The selected energy strategy will reduce ${currentScenario.name}'s carbon footprint by approximately 
+                                ${(renewableIncrease  0.8).toFixed(1)}% through increased renewable energy adoption.
+                            p
+                        div
+                    div
+                    div class=flex items-start
+                        span class=text-2xl mr-3💧span
+                        div
+                            h4 class=font-semibold text-blue-800Water & Air Qualityh4
+                            p class=text-sm text-blue-700 mt-1
+                                Reduced fossil fuel combustion will improve local air quality and decrease water consumption 
+                                for cooling, benefiting public health and ecosystem preservation.
+                            p
+                        div
+                    div
+                    div class=flex items-start
+                        span class=text-2xl mr-3🏭span
+                        div
+                            h4 class=font-semibold text-purple-800Industrial Transformationh4
+                            p class=text-sm text-purple-700 mt-1
+                                Clean energy transition will drive innovation in ${currentScenario.name}'s industrial sector, 
+                                creating new green jobs and sustainable economic opportunities.
+                            p
+                        div
+                    div
+                div
+            `;
+        }
+
+         Generate expert commentary
+        function generateExpertCommentary() {
+            const container = document.getElementById('environmentalistComments');
+            const renewablePercent = ['solar', 'wind', 'hydro'].reduce((sum, source) = sum + (currentMix[source]  0), 0);
+            
+            const comment = {
+                expert Dr. Maria Santos, Climate Policy Institute,
+                comment `${currentScenario.name}'s commitment to ${renewablePercent}% renewable energy represents a significant step toward climate goals. The phased approach balances environmental urgency with economic realities.`,
+                sentiment positive
+            };
+            
+            container.innerHTML = `
+                div class=p-4 border-l-4 border-green-400 bg-green-50
+                    div class=font-semibold text-gray-800 mb-2${comment.expert}div
+                    p class=text-sm text-gray-700 italic${comment.comment}p
+                div
+            `;
+        }
+
+         Generate international assessment
+        function generateInternationalAssessment() {
+            const container = document.getElementById('internationalComments');
+            const coalReduction = (currentScenario.currentMix.coal  0) - (currentMix.coal  0);
+            
+            const assessment = {
+                organization 🇺🇳 UN Climate Change Secretariat,
+                assessment `${currentScenario.name}'s energy transition plan aligns with Paris Agreement objectives. The ${coalReduction  0  coalReduction + '% coal reduction'  'renewable expansion'} contributes meaningfully to global climate targets.`,
+                rating Commendable
+            };
+            
+            container.innerHTML = `
+                div class=p-4 bg-blue-50 border border-blue-200 rounded-lg
+                    div class=flex justify-between items-start mb-2
+                        div class=font-semibold text-blue-800${assessment.organization}div
+                        span class=text-xs bg-blue-200 text-blue-800 px-2 py-1 rounded${assessment.rating}span
+                    div
+                    p class=text-sm text-blue-700${assessment.assessment}p
+                div
+            `;
+        }
+
+         Generate implementation roadmap
+        function generateImplementationRoadmap() {
+            const container = document.getElementById('implementationRoadmap');
+            const phases = [
+                {
+                    phase Phase 1 Foundation (Years 1-2),
+                    activities [
+                        Policy framework development and regulatory approvals,
+                        Initial pilot projects and technology demonstrations,
+                        Workforce training and capacity building programs,
+                        Grid infrastructure assessments and upgrades
+                    ]
+                },
+                {
+                    phase Phase 2 Acceleration (Years 3-5),
+                    activities [
+                        Large-scale renewable energy installations,
+                        Coal plant decommissioning and site remediation,
+                        Smart grid deployment and energy storage systems,
+                        Public-private partnership agreements
+                    ]
+                },
+                {
+                    phase Phase 3 Optimization (Years 6-10),
+                    activities [
+                        System integration and performance optimization,
+                        Advanced energy management technologies,
+                        Regional energy trading and cooperation,
+                        Long-term sustainability monitoring
+                    ]
+                }
+            ];
+            
+            container.innerHTML = phases.map(phase = `
+                div class=mb-4
+                    h4 class=font-semibold text-blue-800 mb-2${phase.phase}h4
+                    ul class=space-y-1
+                        ${phase.activities.map(activity = `
+                            li class=text-sm text-blue-700 flex items-start
+                                span class=text-blue-500 mr-2•span
+                                ${activity}
+                            li
+                        `).join('')}
+                    ul
+                div
+            `).join('');
+        }
+
+         Generate economic analysis
+        function generateEconomicAnalysis() {
+            const container = document.getElementById('economicAnalysis');
+            const totalInvestment = selectedPlans.size  2.3;
+            const jobsCreated = Math.round(totalInvestment  15000);
+            const gdpImpact = (totalInvestment  currentScenario.gdpPerCapita  currentScenario.population  1000000)  0.02;
+            
+             Calculate financial capacity assessment
+            const totalGDP = (currentScenario.gdpPerCapita  currentScenario.population  1000000)  1000000000;  Convert to billions
+            
+             Calculate budget allocation based on economic development level
+             Low GDP cities have severely constrained budgets due to competing priorities
+             DOUBLED renewable cost premiums to reflect true financing challenges
+            let annualEnergyBudgetPercent, budgetDescription, economicTier, renewablePremium;
+            if (currentScenario.gdpPerCapita = 40000) {
+                annualEnergyBudgetPercent = 0.0455;  4.55% for high-income countries (increased by 30%)
+                economicTier = High-Income;
+                budgetDescription = Strong fiscal capacity, but renewable premiums still significant;
+                renewablePremium = 2.0;  DOUBLED Even wealthy countries face 2x renewable costs
+            } else if (currentScenario.gdpPerCapita = 25000) {
+                annualEnergyBudgetPercent = 0.026;  2.6% for upper-middle-income (increased by 30%)
+                economicTier = Upper-Middle-Income;
+                budgetDescription = Moderate fiscal space, renewable costs create major strain;
+                renewablePremium = 2.8;  DOUBLED 180% capacity reduction due to renewable costs
+            } else if (currentScenario.gdpPerCapita = 15000) {
+                annualEnergyBudgetPercent = 0.012;  1.2% for middle-income
+                economicTier = Middle-Income;
+                budgetDescription = Constrained budget, renewable costs severely limit options;
+                renewablePremium = 4.0;  DOUBLED 300% capacity reduction due to renewable costs
+            } else if (currentScenario.gdpPerCapita = 10000) {
+                annualEnergyBudgetPercent = 0.008;  0.8% for lower-middle-income
+                economicTier = Lower-Middle-Income;
+                budgetDescription = Limited fiscal space, renewable costs mostly prohibitive;
+                renewablePremium = 5.6;  DOUBLED 460% capacity reduction due to renewable costs
+            } else if (currentScenario.gdpPerCapita = 6000) {
+                annualEnergyBudgetPercent = 0.005;  0.5% for lower-income
+                economicTier = Lower-Income;
+                budgetDescription = Severe constraints, renewable costs completely unaffordable;
+                renewablePremium = 7.6;  DOUBLED 660% capacity reduction due to renewable costs
+            } else if (currentScenario.gdpPerCapita = 3000) {
+                annualEnergyBudgetPercent = 0.003;  0.3% for low-income
+                economicTier = Low-Income;
+                budgetDescription = Extreme poverty, renewable infrastructure impossible without grants;
+                renewablePremium = 11.0;  DOUBLED 1000% capacity reduction due to renewable costs
+            } else {
+                annualEnergyBudgetPercent = 0.002;  0.2% for very low-income
+                economicTier = Very Low-Income;
+                budgetDescription = Crisis-level poverty, only fossil fuels economically viable;
+                renewablePremium = 16.0;  DOUBLED 1500% capacity reduction due to renewable costs
+            }
+            
+            const annualEnergyBudget = totalGDP  annualEnergyBudgetPercent;
+            const totalEnergyCapacity = ((annualEnergyBudget  10)  renewablePremium)  0.25;  REDUCED BY 75% - Real-world budget constraints
+            const investmentToGDPRatio = totalInvestment  totalGDP;
+            const capacityUtilization = (totalInvestment  totalEnergyCapacity)  100;
+            const budgetSurplus = totalEnergyCapacity - totalInvestment;
+            const affordabilityRatio = totalInvestment  totalEnergyCapacity;
+            
+             Determine feasibility
+            let feasibilityRating, feasibilityColor, feasibilityDescription;
+            if (affordabilityRatio = 0.6) {
+                feasibilityRating = Highly Feasible;
+                feasibilityColor = text-green-700 bg-green-50 border-green-200;
+                feasibilityDescription = Well within budget capacity, low financial risk;
+            } else if (affordabilityRatio = 0.8) {
+                feasibilityRating = Feasible;
+                feasibilityColor = text-blue-700 bg-blue-50 border-blue-200;
+                feasibilityDescription = Manageable with proper financial planning;
+            } else if (affordabilityRatio = 1.0) {
+                feasibilityRating = Challenging;
+                feasibilityColor = text-orange-700 bg-orange-50 border-orange-200;
+                feasibilityDescription = Requires external financing and extended timeline;
+            } else {
+                feasibilityRating = Not Feasible;
+                feasibilityColor = text-red-700 bg-red-50 border-red-200;
+                feasibilityDescription = Exceeds realistic budget capacity, major scope reduction needed;
+            }
+            
+            let financialAssessment = '';
+            let alertClass = '';
+            let alertIcon = '';
+            let isLowGDP = currentScenario.gdpPerCapita  15000;  Developing economy threshold
+            let isDevelopingEconomy = currentScenario.gdpPerCapita  25000;
+            
+            if (capacityUtilization  100) {
+                alertClass = 'bg-red-50 border-red-200';
+                alertIcon = '🚨';
+                if (isLowGDP) {
+                    financialAssessment = `strong⚠️ AFFORDABILITY CRISISstrong ${currentScenario.name} cannot afford this strategy (${capacityUtilization.toFixed(0)}% of capacity). As a developing economy (GDP per capita $${currentScenario.gdpPerCapita.toLocaleString()}), this investment would severely strain public finances. brbrstrongUrgent Recommendationsstrongbr• Seek World BankIMF climate financingbr• Apply for Green Climate Fund grantsbr• Partner with developed countries for technology transferbr• Consider smaller, phased implementation over 15-20 years`;
+                } else {
+                    financialAssessment = `strongCritical Financing Gapstrong Required investment (${capacityUtilization.toFixed(0)}% of energy capacity) exceeds ${currentScenario.name}'s realistic financing ability. International funding, public-private partnerships, or phased implementation essential.`;
+                }
+            } else if (capacityUtilization  80) {
+                alertClass = 'bg-orange-50 border-orange-200';
+                alertIcon = '⚠️';
+                if (isDevelopingEconomy) {
+                    financialAssessment = `strongHigh Financial Riskstrong This strategy (${capacityUtilization.toFixed(0)}% of energy budget) poses significant financial risk for ${currentScenario.name}. As a developing economy, debt sustainability is critical. Consider reducing plan scope or securing concessional financing.`;
+                } else {
+                    financialAssessment = `strongHigh Financial Strainstrong Investment represents ${capacityUtilization.toFixed(0)}% of energy budget capacity. Requires careful financial planning and potential external financing.`;
+                }
+            } else if (capacityUtilization  60) {
+                alertClass = 'bg-yellow-50 border-yellow-200';
+                alertIcon = '💡';
+                financialAssessment = `strongModerate Financial Challengestrong Investment is ${capacityUtilization.toFixed(0)}% of energy capacity. ${isDevelopingEconomy  'Consider seeking climate financing support to reduce fiscal burden.'  'Manageable with proper fiscal planning and debt financing.'}`;
+            } else {
+                alertClass = 'bg-green-50 border-green-200';
+                alertIcon = '✅';
+                financialAssessment = `strongStrong Financial Positionstrong Investment (${capacityUtilization.toFixed(0)}% of capacity) is well within ${currentScenario.name}'s financial capabilities.`;
+            }
+            
+            container.innerHTML = `
+                div class=space-y-4
+                    div class=grid grid-cols-2 gap-4
+                        div class=text-center p-3 bg-yellow-100 rounded-lg
+                            div class=text-2xl font-bold text-yellow-800$${totalInvestment.toFixed(1)}Bdiv
+                            div class=text-sm text-yellow-700Total Investmentdiv
+                        div
+                        div class=text-center p-3 bg-green-100 rounded-lg
+                            div class=text-2xl font-bold text-green-800${(jobsCreated1000).toFixed(0)}Kdiv
+                            div class=text-sm text-green-700Jobs Createddiv
+                        div
+                    div
+                    
+                    !-- Renewable Energy Cost Analysis --
+                    div class=bg-red-50 border border-red-200 rounded-lg p-4 mb-4
+                        h4 class=font-semibold text-red-800 mb-3⚡ Renewable Energy Cost Breakdownh4
+                        ${generateRenewableCostBreakdown()}
+                    div
+
+                    !-- Budget Estimation Section --
+                    div class=bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4
+                        h4 class=font-semibold text-blue-800 mb-3💰 Available Energy Budget Estimationh4
+                        div class=grid grid-cols-2 gap-4 mb-3
+                            div
+                                div class=text-sm text-blue-700Total City GDPdiv
+                                div class=text-xl font-bold text-blue-800$${totalGDP.toFixed(1)}Bdiv
+                            div
+                            div
+                                div class=text-sm text-blue-700Economic Classificationdiv
+                                div class=text-lg font-semibold text-blue-800${economicTier}div
+                            div
+                        div
+                        div class=space-y-2 text-sm
+                            div class=flex justify-between
+                                spanAnnual Energy Budget (${(annualEnergyBudgetPercent  100).toFixed(1)}% of GDP)span
+                                span class=font-medium$${annualEnergyBudget.toFixed(2)}Byearspan
+                            div
+                            div class=flex justify-between
+                                span10-Year Total Energy Capacityspan
+                                span class=font-medium$${totalEnergyCapacity.toFixed(1)}Bspan
+                            div
+                            div class=flex justify-between border-t pt-2
+                                spanRequired Investmentspan
+                                span class=font-bold text-orange-600$${totalInvestment.toFixed(1)}Bspan
+                            div
+                            div class=flex justify-between
+                                spanBudget ${budgetSurplus = 0  'Surplus'  'Deficit'}span
+                                span class=font-bold ${budgetSurplus = 0  'text-green-600'  'text-red-600'}
+                                    ${budgetSurplus = 0  '+'  ''}$${budgetSurplus.toFixed(1)}B
+                                span
+                            div
+                        div
+                        div class=mt-2 text-xs text-blue-600 italic${budgetDescription}div
+                    div
+
+                    !-- Feasibility Assessment --
+                    div class=p-4 border rounded-lg ${feasibilityColor} mb-4
+                        div class=flex items-center justify-between mb-2
+                            h4 class=font-semibold📊 Plan Feasibility Assessmenth4
+                            span class=px-3 py-1 rounded-full text-sm font-medium ${feasibilityColor}${feasibilityRating}span
+                        div
+                        div class=mb-3
+                            div class=flex justify-between text-sm mb-1
+                                spanBudget Utilizationspan
+                                span class=font-medium${(affordabilityRatio  100).toFixed(0)}%span
+                            div
+                            div class=w-full bg-gray-200 rounded-full h-2
+                                div class=h-2 rounded-full style=width ${Math.min(100, affordabilityRatio  100)}%; background-color ${
+                                    affordabilityRatio = 0.6  '#10b981' 
+                                    affordabilityRatio = 0.8  '#3b82f6' 
+                                    affordabilityRatio = 1.0  '#f59e0b'  '#ef4444'
+                                }div
+                            div
+                        div
+                        p class=text-sm${feasibilityDescription}p
+                    div
+
+                    !-- Financial Capacity Assessment --
+                    div class=p-4 ${alertClass} border rounded-lg
+                        div class=flex items-start
+                            span class=text-xl mr-3${alertIcon}span
+                            div class=flex-1
+                                h4 class=font-semibold text-gray-800 mb-2Financial Capacity Assessmenth4
+                                p class=text-sm text-gray-700${financialAssessment}p
+                                div class=mt-2 text-xs text-gray-600
+                                    divInvestmentGDP Ratio ${(investmentToGDPRatio  100).toFixed(1)}% • Capacity Utilization ${capacityUtilization.toFixed(0)}%div
+                                    divEconomic Tier ${economicTier} • Annual Energy Budget $${annualEnergyBudget.toFixed(2)}Bdiv
+                                div
+                            div
+                        div
+                    div
+                    
+                    div class=space-y-2
+                        div class=flex justify-between
+                            span class=text-sm💼 Direct Employmentspan
+                            span class=font-medium${Math.round(jobsCreated  0.6).toLocaleString()} jobsspan
+                        div
+                        div class=flex justify-between
+                            span class=text-sm🏭 Indirect Economic Impactspan
+                            span class=font-medium${Math.round(jobsCreated  0.4).toLocaleString()} jobsspan
+                        div
+                        div class=flex justify-between
+                            span class=text-sm📈 GDP Growth Contributionspan
+                            span class=font-medium+${gdpImpact.toFixed(2)}%span
+                        div
+                        div class=flex justify-between
+                            span class=text-sm💰 Energy Cost Savings (Annual)span
+                            span class=font-medium$${(totalInvestment  0.12).toFixed(1)}Bspan
+                        div
+                    div
+                    
+                    ${currentScenario.name === Dubai  `
+                    !-- Economist Commentary for Dubai --
+                    div class=mt-6 p-4 bg-amber-50 border border-amber-200 rounded-lg
+                        h4 class=font-semibold text-amber-800 mb-3🏛️ Economic Expert Analysish4
+                        div class=p-3 border-l-4 border-amber-400 bg-amber-25
+                            div class=font-semibold text-gray-800 mb-2Dr. Ahmed Al-Rashid, Energy Economics Institutediv
+                            p class=text-sm text-gray-700 italic
+                                Dubai has a smart energy plan. Even though they own lots of oil and gas worth over $400 billion, they are still investing in solar and wind power. 
+                                Here's why this makes sense Dubai can use their own cheap gas to make electricity that costs 60-70% less than buying energy from other countries. 
+                                This gives Dubai two big benefits. First, they save a lot of money on energy costs right now. Second, they are preparing for the future when the world will use more clean energy. 
+                                Dubai uses their cheap oil and gas today to pay for building solar panels and wind farms. This way, they keep making money from selling oil while also getting ready for tomorrow's energy market.
+                            p
+                        div
+                    div
+                    `  ''}
+                div
+            `;
+        }
+
+         Generate additional plans board
+        function generateAdditionalPlansBoard() {
+            const container = document.getElementById('additionalPlansBoard');
+            
+             Create additional strategic plans based on what wasn't selected
+            const allPossiblePlans = [
+                { id 'energy_storage', title 'Advanced Energy Storage', description 'Deploy grid-scale battery systems for renewable integration', impact 'Grid stability +25%', cost 'High' },
+                { id 'smart_grid', title 'Smart Grid Infrastructure', description 'Implement AI-powered grid management and demand response', impact 'Efficiency +15%', cost 'High' },
+                { id 'green_hydrogen', title 'Green Hydrogen Economy', description 'Develop hydrogen production, storage, and distribution network', impact 'Industrial decarbonization', cost 'Very High' },
+                { id 'carbon_capture', title 'Carbon Capture Technology', description 'Install CCS systems at remaining fossil fuel plants', impact 'Emissions -30%', cost 'Very High' },
+                { id 'electrification', title 'Transport Electrification', description 'Accelerate electric vehicle adoption and charging infrastructure', impact 'Transport emissions -40%', cost 'High' }
+            ];
+            
+             Filter out already selected plans and show 3 additional options
+            const availableAdditional = allPossiblePlans.filter(plan = 
+                !currentScenario.availablePlans.some(existing = existing.id === plan.id)
+            ).slice(0, 3);
+            
+            container.innerHTML = availableAdditional.map(plan = {
+                const costColors = {
+                    'Very Low' 'text-green-700',
+                    'Low' 'text-green-600',
+                    'Medium' 'text-yellow-600',
+                    'High' 'text-orange-600',
+                    'Very High' 'text-red-600'
+                };
+                
+                return `
+                div class=p-4 border-2 border-gray-200 rounded-lg cursor-pointer hoverborder-purple-300 hoverbg-purple-50 transition duration-200 
+                     data-plan-id=${plan.id} onclick=selectAdditionalPlan('${plan.id}', '${plan.title}')
+                    div class=flex items-start justify-between
+                        div class=flex-1
+                            div class=flex items-center justify-between mb-1
+                                h4 class=font-semibold text-gray-800${plan.title}h4
+                                div class=text-right text-xs
+                                    div class=${costColors[plan.cost]} font-medium${plan.cost} Costdiv
+                                div
+                            div
+                            p class=text-sm text-gray-600 mb-2${plan.description}p
+                            div class=text-xs text-purple-600 font-mediumImpact ${plan.impact}div
+                        div
+                        div class=ml-4
+                            div class=w-6 h-6 border-2 border-gray-300 rounded-full flex items-center justify-center
+                                div class=w-3 h-3 bg-purple-500 rounded-full opacity-0 transition-opacity duration-200div
+                            div
+                        div
+                    div
+                div
+                `;
+            }).join('');
+        }
+
+         Select additional plan
+        function selectAdditionalPlan(planId, planTitle) {
+            selectedAdditionalPlan = { id planId, title planTitle };
+            
+             Update UI to show selection
+            const planElements = document.querySelectorAll('#additionalPlansBoard  div');
+            planElements.forEach((el, index) = {
+                el.classList.remove('border-purple-500', 'bg-purple-50');
+                el.classList.add('border-gray-200');
+                const circle = el.querySelector('.w-3');
+                if (circle) circle.classList.add('opacity-0');
+                
+                 Check if this is the selected plan by data attribute
+                if (el.dataset.planId === planId) {
+                    el.classList.remove('border-gray-200');
+                    el.classList.add('border-purple-500', 'bg-purple-50');
+                    if (circle) circle.classList.remove('opacity-0');
+                }
+            });
+            
+             Show selection confirmation
+            document.getElementById('additionalPlanSelected').style.display = 'block';
+            document.getElementById('selectedAdditionalPlanName').textContent = planTitle;
+        }
+
+         Proceed to final analysis
+        function proceedToFinalAnalysis() {
+            const button = document.querySelector('#additionalPlanSelected button');
+            const originalText = button.innerHTML;
+            button.innerHTML = '⏳ Analyzing Final Strategy...';
+            button.disabled = true;
+            
+            setTimeout(() = {
+                document.getElementById('resultsPage').style.display = 'none';
+                document.getElementById('finalAnalysisPage').style.display = 'block';
+                document.getElementById('finalAnalysisPage').scrollIntoView({ behavior 'smooth' });
+                
+                generateFinalAnalysisContent();
+                
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }, 1500);
+        }
+
+        function skipAdditionalPlan() {
+            selectedAdditionalPlan = null;
+            
+            setTimeout(() = {
+                document.getElementById('resultsPage').style.display = 'none';
+                document.getElementById('finalAnalysisPage').style.display = 'block';
+                document.getElementById('finalAnalysisPage').scrollIntoView({ behavior 'smooth' });
+                
+                generateFinalAnalysisContent();
+            }, 500);
+        }
+
+        function generateReport() {
+            if (!currentScenario) {
+                showCustomAlert('Please select a city scenario first!');
+                return;
+            }
+            
+            const reportData = generateReportContent();
+            const blob = new Blob([reportData], { type 'texthtml' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${currentScenario.name}_Energy_Strategy_Report.html`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showCustomAlert('📄 Energy Strategy Report downloaded successfully!');
+        }
+
+        function exportData() {
+            if (!currentScenario) {
+                showCustomAlert('Please select a city scenario first!');
+                return;
+            }
+            
+            const exportData = {
+                timestamp new Date().toISOString(),
+                cityScenario currentScenario,
+                currentEnergyMix currentMix,
+                selectedPlans Array.from(selectedPlans),
+                selectedAdditionalPlan selectedAdditionalPlan,
+                cityInfo {
+                    name document.getElementById('cityName').value,
+                    population parseFloat(document.getElementById('population').value),
+                    gdpPerCapita parseFloat(document.getElementById('gdpPerCapita').value),
+                    co2PerCapita parseFloat(document.getElementById('co2PerCapita').value),
+                    energyDemand parseInt(document.getElementById('energyDemand').value),
+                    economicActivities document.getElementById('economicActivities').value
+                },
+                metrics {
+                    renewablePercent ['solar', 'wind', 'hydro'].reduce((sum, source) = sum + (currentMix[source]  0), 0),
+                    totalInvestment (selectedPlans.size + (selectedAdditionalPlan  1  0))  2.3,
+                    estimatedJobs Math.round(((selectedPlans.size + (selectedAdditionalPlan  1  0))  2.3)  15000)
+                }
+            };
+            
+            const blob = new Blob([JSON.stringify(exportData, null, 2)], { type 'applicationjson' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${currentScenario.name}_Energy_Data_${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showCustomAlert('💾 Energy scenario data exported successfully!');
+        }
+
+        function shareScenario() {
+            if (!currentScenario) {
+                showCustomAlert('Please select a city scenario first!');
+                return;
+            }
+            
+            const shareData = {
+                city currentScenario.name,
+                plans Array.from(selectedPlans),
+                additionalPlan selectedAdditionalPlan.title  null,
+                renewablePercent ['solar', 'wind', 'hydro'].reduce((sum, source) = sum + (currentMix[source]  0), 0),
+                investment (selectedPlans.size + (selectedAdditionalPlan  1  0))  2.3
+            };
+            
+            const shareText = `🏙️ Energy Strategy for ${shareData.city}
+            
+🌱 Renewable Energy ${shareData.renewablePercent}%
+💰 Total Investment $${shareData.investment.toFixed(1)}B
+📋 Selected Plans ${shareData.plans.length}
+${shareData.additionalPlan  `⭐ Enhancement ${shareData.additionalPlan}`  ''}
+
+Created with City Energy Mix Optimizer`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title `Energy Strategy for ${shareData.city}`,
+                    text shareText,
+                    url window.location.href
+                }).then(() = {
+                    showCustomAlert('🔗 Scenario shared successfully!');
+                }).catch(() = {
+                    copyToClipboard(shareText);
+                });
+            } else {
+                copyToClipboard(shareText);
+            }
+        }
+        
+        function copyToClipboard(text) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(() = {
+                    showCustomAlert('📋 Scenario details copied to clipboard!');
+                }).catch(() = {
+                    fallbackCopyTextToClipboard(text);
+                });
+            } else {
+                fallbackCopyTextToClipboard(text);
+            }
+        }
+        
+        function fallbackCopyTextToClipboard(text) {
+            const textArea = document.createElement(textarea);
+            textArea.value = text;
+            textArea.style.position = fixed;
+            textArea.style.top = -9999px;
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            
+            try {
+                document.execCommand('copy');
+                showCustomAlert('📋 Scenario details copied to clipboard!');
+            } catch (err) {
+                showCustomAlert('❌ Unable to copy to clipboard. Please copy manually.');
+            }
+            
+            document.body.removeChild(textArea);
+        }
+        
+        function generateReportContent() {
+            const renewablePercent = ['solar', 'wind', 'hydro'].reduce((sum, source) = sum + (currentMix[source]  0), 0);
+            const totalInvestment = (selectedPlans.size + (selectedAdditionalPlan  1  0))  2.3;
+            const jobsCreated = Math.round(totalInvestment  15000);
+            
+            return `
+!DOCTYPE html
+html
+head
+    titleEnergy Strategy Report - ${currentScenario.name}title
+    style
+        body { font-family Arial, sans-serif; margin 40px; line-height 1.6; }
+        .header { background linear-gradient(135deg, #667eea 0%, #764ba2 100%); color white; padding 30px; border-radius 10px; margin-bottom 30px; }
+        .metric { background #f8f9fa; padding 15px; margin 10px 0; border-left 4px solid #007bff; }
+        .plan { background #e8f5e8; padding 10px; margin 5px 0; border-radius 5px; }
+        .section { margin 30px 0; }
+        .grid { display grid; grid-template-columns 1fr 1fr; gap 20px; }
+        .chart { background #f8f9fa; padding 20px; border-radius 8px; text-align center; }
+        @media print { body { margin 20px; } }
+    style
+head
+body
+    div class=header
+        h1🏙️ Energy Strategy Reporth1
+        h2${currentScenario.name}h2
+        pGenerated on ${new Date().toLocaleDateString()}  City Energy Mix Optimizerp
+    div
+    
+    div class=section
+        h3📊 Executive Summaryh3
+        div class=grid
+            div class=metric
+                h4🌱 Renewable Energy Targeth4
+                pstrong${renewablePercent}%strong of total energy mixp
+            div
+            div class=metric
+                h4💰 Total Investmenth4
+                pstrong$${totalInvestment.toFixed(1)} Billionstrong over 5-10 yearsp
+            div
+            div class=metric
+                h4💼 Job Creationh4
+                pstrong${(jobsCreated1000).toFixed(0)}K jobsstrong direct and indirectp
+            div
+            div class=metric
+                h4📅 Implementation Timelineh4
+                pstrong10 yearsstrong phased approachp
+            div
+        div
+    div
+    
+    div class=section
+        h3🏛️ City Profileh3
+        div class=grid
+            div
+                pstrongPopulationstrong ${currentScenario.population} millionp
+                pstrongGDP per Capitastrong $${currentScenario.gdpPerCapita.toLocaleString()}p
+                pstrongEnergy Demandstrong ${currentScenario.energyDemand} MWp
+            div
+            div
+                pstrongCO₂ per Capitastrong ${currentScenario.co2PerCapita} tonsyearp
+                pstrongEconomic Activitiesstrong ${currentScenario.economicActivities}p
+            div
+        div
+    div
+    
+    div class=section
+        h3🎯 Selected Strategic Plansh3
+        ${Array.from(selectedPlans).map(planId = {
+            const plan = currentScenario.availablePlans.find(p = p.id === planId);
+            return plan  `div class=plan
+                h4${plan.title}h4
+                p${plan.description}p
+                pstrongCoststrong ${plan.cost}  strongTimelinestrong ${plan.timeline}p
+            div`  '';
+        }).join('')}
+        ${selectedAdditionalPlan  `
+        div class=plan style=background #f0e6ff;
+            h4⭐ ${selectedAdditionalPlan.title}h4
+            pAdditional strategic enhancement selected for optimizationp
+        div`  ''}
+    div
+    
+    div class=section
+        h3📈 Energy Mix Transformationh3
+        div class=grid
+            div class=chart
+                h4Current Mixh4
+                ${Object.entries(currentScenario.currentMix).map(([source, percent]) = 
+                    `p${source.charAt(0).toUpperCase() + source.slice(1)} ${percent}%p`
+                ).join('')}
+            div
+            div class=chart
+                h4Projected Mixh4
+                ${Object.entries(currentMix).map(([source, percent]) = 
+                    `p${source.charAt(0).toUpperCase() + source.slice(1)} ${percent}%p`
+                ).join('')}
+            div
+        div
+    div
+    
+    div class=section
+        h3🌍 Environmental Impacth3
+        div class=metric
+            pThis energy strategy will significantly reduce ${currentScenario.name}'s carbon footprint through systematic renewable energy adoption and fossil fuel phase-out.p
+            pstrongKey Benefitsstrongp
+            ul
+                liImproved air quality and public healthli
+                liReduced water consumption for energy productionli
+                liEnhanced energy security and independenceli
+                liCreation of sustainable green jobsli
+            ul
+        div
+    div
+    
+    div class=section
+        h3💰 Economic Analysish3
+        pThe proposed energy strategy represents a balanced approach to sustainable development, with substantial job creation and long-term economic benefits.p
+        div class=grid
+            div class=metric
+                h4Direct Benefitsh4
+                ul
+                    li${Math.round(jobsCreated  0.6).toLocaleString()} direct jobsli
+                    li$${(totalInvestment  0.15).toFixed(1)}B annual savingsli
+                    liEnhanced energy securityli
+                ul
+            div
+            div class=metric
+                h4Indirect Benefitsh4
+                ul
+                    li${Math.round(jobsCreated  0.4).toLocaleString()} indirect jobsli
+                    liTechnology sector growthli
+                    liExport opportunitiesli
+                ul
+            div
+        div
+    div
+    
+    footer style=margin-top 50px; padding-top 20px; border-top 1px solid #ccc; text-align center; color #666;
+        pReport generated by City Energy Mix Optimizer  ${new Date().toLocaleDateString()}p
+    footer
+body
+html`;
+        }
+
+         Custom alert function to replace alert()
+        function showCustomAlert(message) {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            modal.innerHTML = `
+                div class=bg-white darkbg-gray-800 p-6 rounded-lg shadow-lg max-w-sm w-full mx-4
+                    p class=text-gray-700 darktext-gray-300 mb-4${message}p
+                    div class=flex justify-end
+                        button class=px-4 py-2 bg-blue-500 text-white hoverbg-blue-600 rounded onclick=this.closest('.fixed').remove()OKbutton
+                    div
+                div
+            `;
+            document.body.appendChild(modal);
+        }
+
+         Generate final analysis content
+        function generateFinalAnalysisContent() {
+            if (!currentScenario) return;
+            
+             Generate final selected plans summary (including additional plan)
+            generateFinalSelectedPlansSummary();
+            
+             Generate final beforeafter comparison
+            generateFinalBeforeAfterComparison();
+            
+             Generate final impact metrics
+            generateFinalImpactMetrics();
+            
+             Generate final environmental impact
+            generateFinalEnvironmentalImpact();
+            
+             Generate final expert commentary
+            generateFinalExpertCommentary();
+            
+             Generate final international assessment
+            generateFinalInternationalAssessment();
+            
+             Generate final implementation roadmap
+            generateFinalImplementationRoadmap();
+            
+             Generate final economic analysis
+            generateFinalEconomicAnalysis();
+        }
+
+         Generate final selected plans summary
+        function generateFinalSelectedPlansSummary() {
+            const container = document.getElementById('finalSelectedPlansSummary');
+            container.innerHTML = '';
+            
+             Add original selected plans
+            selectedPlans.forEach(planId = {
+                const plan = currentScenario.availablePlans.find(p = p.id === planId);
+                if (plan) {
+                    const div = document.createElement('div');
+                    div.className = 'flex items-center p-3 bg-green-50 border border-green-200 rounded-lg';
+                    div.innerHTML = `
+                        span class=text-green-600 mr-3✅span
+                        div class=flex-1
+                            div class=font-semibold text-gray-800${plan.title}div
+                            div class=text-sm text-gray-600${plan.description}div
+                        div
+                        div class=text-right text-xs
+                            div class=text-gray-600${plan.cost} Costdiv
+                            div class=text-gray-500${plan.timeline}div
+                        div
+                    `;
+                    container.appendChild(div);
+                }
+            });
+            
+             Add additional plan if selected
+            if (selectedAdditionalPlan) {
+                const div = document.createElement('div');
+                div.className = 'flex items-center p-3 bg-purple-50 border border-purple-200 rounded-lg';
+                div.innerHTML = `
+                    span class=text-purple-600 mr-3⭐span
+                    div class=flex-1
+                        div class=font-semibold text-gray-800${selectedAdditionalPlan.title}div
+                        div class=text-sm text-gray-600Additional strategic enhancement to optimize energy transitiondiv
+                    div
+                    div class=text-right text-xs
+                        div class=text-purple-600 font-mediumEnhancement Plandiv
+                        div class=text-gray-5003-6 yearsdiv
+                    div
+                `;
+                container.appendChild(div);
+            }
+        }
+
+         Generate final beforeafter comparison
+        function generateFinalBeforeAfterComparison() {
+            const container = document.getElementById('finalBeforeAfterComparison');
+            const originalMix = currentScenario.currentMix;
+            let finalMix = { ...currentMix };
+            
+             Apply additional plan impact if selected
+            if (selectedAdditionalPlan) {
+                 Simulate additional improvements based on plan type
+                if (selectedAdditionalPlan.id === 'energy_storage') {
+                    finalMix.solar = Math.min(100, finalMix.solar + 5);
+                    finalMix.wind = Math.min(100, finalMix.wind + 3);
+                } else if (selectedAdditionalPlan.id === 'smart_grid') {
+                     Smart grid improves efficiency, allowing more renewables
+                    finalMix.solar = Math.min(100, finalMix.solar + 3);
+                    finalMix.gas = Math.max(0, finalMix.gas - 3);
+                } else if (selectedAdditionalPlan.id === 'green_hydrogen') {
+                    finalMix.gas = Math.max(0, finalMix.gas - 8);
+                    finalMix.solar = Math.min(100, finalMix.solar + 4);
+                    finalMix.wind = Math.min(100, finalMix.wind + 4);
+                }
+                
+                 Normalize to 100%
+                const total = Object.values(finalMix).reduce((sum, val) = sum + val, 0);
+                if (total  0) {
+                    Object.keys(finalMix).forEach(source = {
+                        finalMix[source] = Math.round((finalMix[source]  total)  100);
+                    });
+                }
+            }
+            
+            container.innerHTML = `
+                div class=space-y-3
+                    div
+                        h5 class=font-medium text-gray-700 mb-2Original Mixh5
+                        ${Object.entries(originalMix).map(([source, percent]) = `
+                            div class=flex justify-between text-sm
+                                span${getSourceIcon(source)} ${source.charAt(0).toUpperCase() + source.slice(1)}span
+                                span class=font-medium${percent}%span
+                            div
+                        `).join('')}
+                    div
+                    div class=border-t pt-3
+                        h5 class=font-medium text-gray-700 mb-2Final Optimized Mixh5
+                        ${Object.entries(finalMix).map(([source, percent]) = {
+                            const change = percent - (originalMix[source]  0);
+                            const changeColor = change  0  'text-green-600'  change  0  'text-red-600'  'text-gray-600';
+                            return `
+                                div class=flex justify-between text-sm
+                                    span${getSourceIcon(source)} ${source.charAt(0).toUpperCase() + source.slice(1)}span
+                                    div class=text-right
+                                        span class=font-medium${percent}%span
+                                        ${change !== 0  `span class=${changeColor} text-xs ml-1(${change  0  '+'  ''}${change}%)span`  ''}
+                                    div
+                                div
+                            `;
+                        }).join('')}
+                    div
+                div
+            `;
+        }
+
+         Generate final impact metrics
+        function generateFinalImpactMetrics() {
+            const container = document.getElementById('finalImpactMetrics');
+            const originalMix = currentScenario.currentMix;
+            let finalMix = { ...currentMix };
+            
+             Apply additional plan impact
+            if (selectedAdditionalPlan) {
+                if (selectedAdditionalPlan.id === 'energy_storage') {
+                    finalMix.solar = Math.min(100, finalMix.solar + 5);
+                    finalMix.wind = Math.min(100, finalMix.wind + 3);
+                } else if (selectedAdditionalPlan.id === 'smart_grid') {
+                    finalMix.solar = Math.min(100, finalMix.solar + 3);
+                    finalMix.gas = Math.max(0, finalMix.gas - 3);
+                } else if (selectedAdditionalPlan.id === 'green_hydrogen') {
+                    finalMix.gas = Math.max(0, finalMix.gas - 8);
+                    finalMix.solar = Math.min(100, finalMix.solar + 4);
+                    finalMix.wind = Math.min(100, finalMix.wind + 4);
+                }
+            }
+            
+            const originalRenewable = ['solar', 'wind', 'hydro'].reduce((sum, source) = sum + (originalMix[source]  0), 0);
+            const finalRenewable = ['solar', 'wind', 'hydro'].reduce((sum, source) = sum + (finalMix[source]  0), 0);
+            
+            const renewableChange = finalRenewable - originalRenewable;
+            const coalChange = (finalMix.coal  0) - (originalMix.coal  0);
+            const gasChange = (finalMix.gas  0) - (originalMix.gas  0);
+            
+             Calculate actual emission impact using proper emission factors
+            let originalEmissions = 0;
+            let finalEmissions = 0;
+            
+            Object.keys(originalMix).forEach(source = {
+                originalEmissions += (originalMix[source]  0)  (energyData[source].emissions  0);
+                finalEmissions += (finalMix[source]  0)  (energyData[source].emissions  0);
+            });
+            
+             Calculate percentage change in emissions (positive = more emissions, negative = less emissions)
+            const emissionImpact = originalEmissions  0  ((finalEmissions - originalEmissions)  originalEmissions)  100  0;
+            const additionalBonus = selectedAdditionalPlan  1.2  1.0;
+            
+            container.innerHTML = `
+                div class=space-y-3
+                    div class=flex justify-between items-center
+                        span class=text-sm🌱 Final Renewable Energyspan
+                        div class=text-right
+                            span class=font-bold text-green-600${finalRenewable}%span
+                            span class=text-xs text-green-600(+${renewableChange}%)span
+                        div
+                    div
+                    div class=flex justify-between items-center
+                        span class=text-sm🌍 CO₂ Emission Impactspan
+                        div class=text-right
+                            span class=font-bold ${emissionImpact  0  'text-green-600'  'text-red-600'}${emissionImpact  0  '+'  ''}${(emissionImpact  additionalBonus).toFixed(1)}%span
+                            span class=text-xs text-gray-600vs originalspan
+                        div
+                    div
+                    div class=flex justify-between items-center
+                        span class=text-sm⚫ Final Coal Dependencyspan
+                        div class=text-right
+                            span class=font-bold ${coalChange  0  'text-green-600'  'text-red-600'}${finalMix.coal  0}%span
+                            span class=text-xs ${coalChange  0  'text-green-600'  'text-red-600'}(${coalChange}%)span
+                        div
+                    div
+                    div class=flex justify-between items-center
+                        span class=text-sm💰 Total Investmentspan
+                        div class=text-right
+                            span class=font-bold text-blue-600$${((selectedPlans.size + (selectedAdditionalPlan  1  0))  2.3).toFixed(1)}Bspan
+                            span class=text-xs text-gray-600complete strategyspan
+                        div
+                    div
+                    ${selectedAdditionalPlan  `
+                    div class=flex justify-between items-center border-t pt-2
+                        span class=text-sm⭐ Enhancement Bonusspan
+                        div class=text-right
+                            span class=font-bold text-purple-600+20%span
+                            span class=text-xs text-purple-600efficiency gainspan
+                        div
+                    div
+                    `  ''}
+                div
+            `;
+        }
+
+         Generate final environmental impact
+        function generateFinalEnvironmentalImpact() {
+            const container = document.getElementById('finalEnvironmentalImpact');
+            const renewableIncrease = ['solar', 'wind', 'hydro'].reduce((sum, source) = sum + Math.max(0, currentMix[source] - currentScenario.currentMix[source]), 0);
+            const additionalImpact = selectedAdditionalPlan  1.3  1.0;
+            
+            container.innerHTML = `
+                div class=space-y-4
+                    div class=flex items-start
+                        span class=text-2xl mr-3🌱span
+                        div
+                            h4 class=font-semibold text-green-800Comprehensive Environmental Transformationh4
+                            p class=text-sm text-green-700 mt-1
+                                The complete energy strategy will reduce ${currentScenario.name}'s carbon footprint by approximately 
+                                ${(renewableIncrease  0.8  additionalImpact).toFixed(1)}% through systematic renewable energy adoption
+                                ${selectedAdditionalPlan  ' enhanced by ' + selectedAdditionalPlan.title.toLowerCase()  ''}.
+                            p
+                        div
+                    div
+                    div class=flex items-start
+                        span class=text-2xl mr-3🏙️span
+                        div
+                            h4 class=font-semibold text-blue-800Urban Sustainability Leadershiph4
+                            p class=text-sm text-blue-700 mt-1
+                                ${currentScenario.name} will emerge as a regional leader in sustainable urban development, 
+                                demonstrating how cities can balance economic growth with environmental responsibility.
+                            p
+                        div
+                    div
+                    div class=flex items-start
+                        span class=text-2xl mr-3🌍span
+                        div
+                            h4 class=font-semibold text-purple-800Global Climate Contributionh4
+                            p class=text-sm text-purple-700 mt-1
+                                This comprehensive strategy contributes meaningfully to global climate goals, with potential 
+                                to inspire similar transformations in cities worldwide.
+                            p
+                        div
+                    div
+                div
+            `;
+        }
+
+         Generate final expert commentary
+        function generateFinalExpertCommentary() {
+            const container = document.getElementById('finalEnvironmentalistComments');
+            const renewablePercent = ['solar', 'wind', 'hydro'].reduce((sum, source) = sum + (currentMix[source]  0), 0);
+            
+            const comment = {
+                expert Dr. Maria Santos, Climate Policy Institute,
+                comment `The final strategy for ${currentScenario.name} represents exemplary climate leadership. Achieving ${renewablePercent}% renewable energy ${selectedAdditionalPlan  'with ' + selectedAdditionalPlan.title.toLowerCase() + ' enhancement'  ''} sets a new standard for urban sustainability.`,
+                sentiment positive
+            };
+            
+            container.innerHTML = `
+                div class=p-4 border-l-4 border-green-400 bg-green-50
+                    div class=font-semibold text-gray-800 mb-2${comment.expert}div
+                    p class=text-sm text-gray-700 italic${comment.comment}p
+                div
+            `;
+        }
+
+         Generate final international assessment
+        function generateFinalInternationalAssessment() {
+            const container = document.getElementById('finalInternationalComments');
+            
+            const assessment = {
+                organization 🇺🇳 UN Climate Change Secretariat,
+                assessment `${currentScenario.name}'s comprehensive energy transformation strategy exceeds Paris Agreement expectations and demonstrates climate leadership that can inspire global action.`,
+                rating Exemplary
+            };
+            
+            container.innerHTML = `
+                div class=p-4 bg-green-50 border border-green-200 rounded-lg
+                    div class=flex justify-between items-start mb-2
+                        div class=font-semibold text-green-800${assessment.organization}div
+                        span class=text-xs bg-green-200 text-green-800 px-2 py-1 rounded${assessment.rating}span
+                    div
+                    p class=text-sm text-green-700${assessment.assessment}p
+                div
+            `;
+        }
+
+         Generate final implementation roadmap
+        function generateFinalImplementationRoadmap() {
+            const container = document.getElementById('finalImplementationRoadmap');
+            const phases = [
+                {
+                    phase Phase 1 Foundation & Launch (Years 1-2),
+                    activities [
+                        Comprehensive policy framework and regulatory approvals,
+                        Initial renewable energy pilot projects and demonstrations,
+                        Workforce development and green job training programs,
+                        Grid infrastructure upgrades and smart system deployment,
+                        selectedAdditionalPlan  `${selectedAdditionalPlan.title} planning and initial implementation`  Stakeholder engagement and community outreach
+                    ]
+                },
+                {
+                    phase Phase 2 Scale-Up & Integration (Years 3-5),
+                    activities [
+                        Large-scale renewable installations and grid connections,
+                        Systematic fossil fuel plant decommissioning,
+                        Advanced energy storage and management systems,
+                        Public-private partnerships and financing arrangements,
+                        selectedAdditionalPlan  `Full deployment of ${selectedAdditionalPlan.title.toLowerCase()}`  Regional energy cooperation agreements
+                    ]
+                },
+                {
+                    phase Phase 3 Optimization & Leadership (Years 6-10),
+                    activities [
+                        System-wide performance optimization and efficiency gains,
+                        Next-generation clean energy technology integration,
+                        Regional energy trading and export opportunities,
+                        Global knowledge sharing and technical assistance programs,
+                        Long-term sustainability monitoring and adaptive management
+                    ]
+                }
+            ];
+            
+            container.innerHTML = phases.map(phase = `
+                div class=mb-4
+                    h4 class=font-semibold text-blue-800 mb-2${phase.phase}h4
+                    ul class=space-y-1
+                        ${phase.activities.map(activity = `
+                            li class=text-sm text-blue-700 flex items-start
+                                span class=text-blue-500 mr-2•span
+                                ${activity}
+                            li
+                        `).join('')}
+                    ul
+                div
+            `).join('');
+        }
+
+         Generate final economic analysis
+        function generateFinalEconomicAnalysis() {
+            const container = document.getElementById('finalEconomicAnalysis');
+            const totalInvestment = (selectedPlans.size + (selectedAdditionalPlan  1  0))  2.3;
+            const jobsCreated = Math.round(totalInvestment  15000);
+            const gdpImpact = (totalInvestment  currentScenario.gdpPerCapita  currentScenario.population  1000000)  0.025;
+            const additionalBonus = selectedAdditionalPlan  1.15  1.0;
+            
+             Calculate final financial capacity assessment with renewable premium
+            const totalGDP = (currentScenario.gdpPerCapita  currentScenario.population  1000000)  1000000000;  Convert to billions
+            
+             Calculate renewable premium based on economic development level
+             DOUBLED renewable cost premiums to reflect true financing challenges
+            let annualEnergyBudgetPercent, economicTier, renewablePremium;
+            if (currentScenario.gdpPerCapita = 40000) {
+                annualEnergyBudgetPercent = 0.0455;  4.55% for high-income countries (increased by 30%)
+                economicTier = High-Income;
+                renewablePremium = 2.0;  DOUBLED Even wealthy countries face 2x renewable costs
+            } else if (currentScenario.gdpPerCapita = 25000) {
+                annualEnergyBudgetPercent = 0.026;  2.6% for upper-middle-income (increased by 30%)
+                economicTier = Upper-Middle-Income;
+                renewablePremium = 2.8;  DOUBLED 180% capacity reduction due to renewable costs
+            } else if (currentScenario.gdpPerCapita = 15000) {
+                annualEnergyBudgetPercent = 0.012;  1.2% for middle-income
+                economicTier = Middle-Income;
+                renewablePremium = 4.0;  DOUBLED 300% capacity reduction due to renewable costs
+            } else if (currentScenario.gdpPerCapita = 10000) {
+                annualEnergyBudgetPercent = 0.008;  0.8% for lower-middle-income
+                economicTier = Lower-Middle-Income;
+                renewablePremium = 5.6;  DOUBLED 460% capacity reduction due to renewable costs
+            } else if (currentScenario.gdpPerCapita = 6000) {
+                annualEnergyBudgetPercent = 0.005;  0.5% for lower-income
+                economicTier = Lower-Income;
+                renewablePremium = 7.6;  DOUBLED 660% capacity reduction due to renewable costs
+            } else if (currentScenario.gdpPerCapita = 3000) {
+                annualEnergyBudgetPercent = 0.003;  0.3% for low-income
+                economicTier = Low-Income;
+                renewablePremium = 11.0;  DOUBLED 1000% capacity reduction due to renewable costs
+            } else {
+                annualEnergyBudgetPercent = 0.002;  0.2% for very low-income
+                economicTier = Very Low-Income;
+                renewablePremium = 16.0;  DOUBLED 1500% capacity reduction due to renewable costs
+            }
+            
+            const annualEnergyBudget = totalGDP  annualEnergyBudgetPercent;
+            const totalEnergyCapacity = ((annualEnergyBudget  10)  renewablePremium)  0.25;  REDUCED BY 75% - Real-world budget constraints
+            const investmentToGDPRatio = totalInvestment  totalGDP;
+            const capacityUtilization = (totalInvestment  totalEnergyCapacity)  100;
+            
+            let financialAssessment = '';
+            let alertClass = '';
+            let alertIcon = '';
+            let isLowGDP = currentScenario.gdpPerCapita  15000;  Developing economy threshold
+            let isDevelopingEconomy = currentScenario.gdpPerCapita  25000;
+            
+            if (capacityUtilization  100) {
+                alertClass = 'bg-red-50 border-red-200';
+                alertIcon = '🚨';
+                if (isLowGDP) {
+                    financialAssessment = `strong⚠️ UNAFFORDABLE STRATEGYstrong ${currentScenario.name} cannot finance this complete strategy (${capacityUtilization.toFixed(0)}% of capacity). As a developing economy (GDP per capita $${currentScenario.gdpPerCapita.toLocaleString()}), this would create unsustainable debt levels. brbrstrongCritical Actions Neededstrongbr• Immediate World BankIMF emergency climate financingbr• Reduce scope by 60-70% and implement over 20+ yearsbr• Priority focus on most cost-effective plans onlybr• Seek full international grant funding, not loans`;
+                } else {
+                    financialAssessment = `strongCritical Financing Challengestrong Final strategy (${capacityUtilization.toFixed(0)}% of energy capacity) requires significant international support and innovative financing mechanisms.`;
+                }
+            } else if (capacityUtilization  80) {
+                alertClass = 'bg-orange-50 border-orange-200';
+                alertIcon = '⚠️';
+                if (isDevelopingEconomy) {
+                    financialAssessment = `strongVery High Financial Riskstrong Complete strategy (${capacityUtilization.toFixed(0)}% of energy budget) poses severe fiscal risk for ${currentScenario.name}. As a developing economy, this could destabilize public finances. Strongly consider reducing plan scope by 40-50%.`;
+                } else {
+                    financialAssessment = `strongSubstantial Investment Requiredstrong Final strategy represents ${capacityUtilization.toFixed(0)}% of energy budget capacity. Requires comprehensive financing plan.`;
+                }
+            } else if (capacityUtilization  60) {
+                alertClass = 'bg-yellow-50 border-yellow-200';
+                alertIcon = '💡';
+                financialAssessment = `strongManageable Financial Commitmentstrong Final investment is ${capacityUtilization.toFixed(0)}% of energy capacity. ${isDevelopingEconomy  'Consider securing climate financing support to reduce fiscal burden.'  'Achievable with proper financial structuring.'}`;
+            } else {
+                alertClass = 'bg-green-50 border-green-200';
+                alertIcon = '✅';
+                financialAssessment = `strongFinancially Viable Strategystrong Final investment (${capacityUtilization.toFixed(0)}% of capacity) is well within ${currentScenario.name}'s financial reach.`;
+            }
+            
+            container.innerHTML = `
+                div class=space-y-4
+                    div class=grid grid-cols-2 gap-4
+                        div class=text-center p-3 bg-yellow-100 rounded-lg
+                            div class=text-2xl font-bold text-yellow-800$${totalInvestment.toFixed(1)}Bdiv
+                            div class=text-sm text-yellow-700Total Investmentdiv
+                        div
+                        div class=text-center p-3 bg-green-100 rounded-lg
+                            div class=text-2xl font-bold text-green-800${Math.round(jobsCreated  additionalBonus1000).toFixed(0)}Kdiv
+                            div class=text-sm text-green-700Jobs Createddiv
+                        div
+                    div
+                    
+                    !-- Final Financial Capacity Assessment --
+                    div class=p-4 ${alertClass} border rounded-lg
+                        div class=flex items-start
+                            span class=text-xl mr-3${alertIcon}span
+                            div class=flex-1
+                                h4 class=font-semibold text-gray-800 mb-2Final Financial Assessmenth4
+                                p class=text-sm text-gray-700${financialAssessment}p
+                                div class=mt-2 text-xs text-gray-600
+                                    divComplete Strategy InvestmentGDP Ratio ${(investmentToGDPRatio  100).toFixed(1)}%div
+                                    divTotal Capacity Utilization ${capacityUtilization.toFixed(0)}% of 10-year energy budgetdiv
+                                div
+                            div
+                        div
+                    div
+                    
+                    div class=space-y-2
+                        div class=flex justify-between
+                            span class=text-sm💼 Direct Employmentspan
+                            span class=font-medium${Math.round(jobsCreated  0.6  additionalBonus).toLocaleString()} jobsspan
+                        div
+                        div class=flex justify-between
+                            span class=text-sm🏭 Indirect Economic Impactspan
+                            span class=font-medium${Math.round(jobsCreated  0.4  additionalBonus).toLocaleString()} jobsspan
+                        div
+                        div class=flex justify-between
+                            span class=text-sm📈 GDP Growth Contributionspan
+                            span class=font-medium+${(gdpImpact  additionalBonus).toFixed(2)}%span
+                        div
+                        div class=flex justify-between
+                            span class=text-sm💰 Annual Energy Cost Savingsspan
+                            span class=font-medium$${(totalInvestment  0.15).toFixed(1)}Bspan
+                        div
+                        ${selectedAdditionalPlan  `
+                        div class=flex justify-between border-t pt-2
+                            span class=text-sm⭐ Enhancement Benefitsspan
+                            span class=font-medium text-purple-600+15% efficiencyspan
+                        div
+                        `  ''}
+                    div
+                div
+            `;
+        }
+
+         Back to results
+        function backToResults() {
+            document.getElementById('finalAnalysisPage').style.display = 'none';
+            document.getElementById('resultsPage').style.display = 'block';
+            document.getElementById('resultsPage').scrollIntoView({ behavior 'smooth' });
+        }
+
+        function generateFinalReport() {
+            if (!currentScenario) {
+                showCustomAlert('Please select a city scenario first!');
+                return;
+            }
+            
+            const reportData = generateFinalReportContent();
+            const blob = new Blob([reportData], { type 'texthtml' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${currentScenario.name}_Final_Energy_Strategy_Report.html`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showCustomAlert('📄 Final Comprehensive Energy Strategy Report downloaded successfully!');
+        }
+
+        function exportFinalData() {
+            if (!currentScenario) {
+                showCustomAlert('Please select a city scenario first!');
+                return;
+            }
+            
+            const exportData = {
+                timestamp new Date().toISOString(),
+                cityScenario currentScenario,
+                currentEnergyMix currentMix,
+                selectedPlans Array.from(selectedPlans),
+                selectedAdditionalPlan selectedAdditionalPlan,
+                finalAnalysis true,
+                cityInfo {
+                    name document.getElementById('cityName').value,
+                    population parseFloat(document.getElementById('population').value),
+                    gdpPerCapita parseFloat(document.getElementById('gdpPerCapita').value),
+                    co2PerCapita parseFloat(document.getElementById('co2PerCapita').value),
+                    energyDemand parseInt(document.getElementById('energyDemand').value),
+                    economicActivities document.getElementById('economicActivities').value
+                },
+                finalMetrics {
+                    renewablePercent ['solar', 'wind', 'hydro'].reduce((sum, source) = sum + (currentMix[source]  0), 0),
+                    totalInvestment (selectedPlans.size + (selectedAdditionalPlan  1  0))  2.3,
+                    estimatedJobs Math.round(((selectedPlans.size + (selectedAdditionalPlan  1  0))  2.3)  15000),
+                    hasAdditionalPlan !!selectedAdditionalPlan
+                }
+            };
+            
+            const blob = new Blob([JSON.stringify(exportData, null, 2)], { type 'applicationjson' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${currentScenario.name}_Final_Energy_Strategy_Data_${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showCustomAlert('💾 Complete final strategy data exported successfully!');
+        }
+
+         Generate final report content
+        function generateFinalReportContent() {
+            const renewablePercent = ['solar', 'wind', 'hydro'].reduce((sum, source) = sum + (currentMix[source]  0), 0);
+            const totalInvestment = (selectedPlans.size + (selectedAdditionalPlan  1  0))  2.3;
+            const jobsCreated = Math.round(totalInvestment  15000  (selectedAdditionalPlan  1.15  1.0));
+            
+             Calculate final impact metrics for the report
+            let finalMix = { ...currentMix };
+            if (selectedAdditionalPlan) {
+                if (selectedAdditionalPlan.id === 'energy_storage') {
+                    finalMix.solar = Math.min(100, finalMix.solar + 5);
+                    finalMix.wind = Math.min(100, finalMix.wind + 3);
+                } else if (selectedAdditionalPlan.id === 'smart_grid') {
+                    finalMix.solar = Math.min(100, finalMix.solar + 3);
+                    finalMix.gas = Math.max(0, finalMix.gas - 3);
+                } else if (selectedAdditionalPlan.id === 'green_hydrogen') {
+                    finalMix.gas = Math.max(0, finalMix.gas - 8);
+                    finalMix.solar = Math.min(100, finalMix.solar + 4);
+                    finalMix.wind = Math.min(100, finalMix.wind + 4);
+                }
+            }
+            
+            const finalRenewablePercent = ['solar', 'wind', 'hydro'].reduce((sum, source) = sum + (finalMix[source]  0), 0);
+            
+            return `
+!DOCTYPE html
+html
+head
+    titleFinal Energy Strategy Report - ${currentScenario.name}title
+    style
+        body { font-family Arial, sans-serif; margin 40px; line-height 1.6; color #333; }
+        .header { background linear-gradient(135deg, #667eea 0%, #764ba2 100%); color white; padding 30px; border-radius 10px; margin-bottom 30px; }
+        .metric { background #f8f9fa; padding 15px; margin 10px 0; border-left 4px solid #007bff; border-radius 5px; }
+        .plan { background #e8f5e8; padding 10px; margin 5px 0; border-radius 5px; border-left 4px solid #28a745; }
+        .additional-plan { background #f0e6ff; padding 10px; margin 5px 0; border-radius 5px; border-left 4px solid #6f42c1; }
+        .section { margin 30px 0; }
+        .grid { display grid; grid-template-columns 1fr 1fr; gap 20px; }
+        .chart { background #f8f9fa; padding 20px; border-radius 8px; text-align center; border 1px solid #dee2e6; }
+        .impact-card { background #fff3cd; padding 15px; border-radius 8px; border-left 4px solid #ffc107; margin 10px 0; }
+        .expert-quote { background #d1ecf1; padding 15px; border-radius 8px; border-left 4px solid #bee5eb; font-style italic; }
+        .final-badge { background #28a745; color white; padding 5px 10px; border-radius 15px; font-size 0.8em; }
+        @media print { body { margin 20px; } .no-print { display none; } }
+    style
+head
+body
+    div class=header
+        h1🎯 Final Energy Strategy Reporth1
+        h2${currentScenario.name}h2
+        span class=final-badgeComplete Analysisspan
+        pGenerated on ${new Date().toLocaleDateString()}  City Energy Mix Optimizerp
+    div
+    
+    div class=section
+        h3📊 Executive Summaryh3
+        div class=impact-card
+            h4🏆 Strategy Completion Statush4
+            pThis report represents the strongfinal comprehensive energy strategystrong for ${currentScenario.name}, including ${selectedPlans.size} core strategic plans${selectedAdditionalPlan  ' and 1 enhancement plan'  ''}.p
+        div
+        div class=grid
+            div class=metric
+                h4🌱 Final Renewable Energy Targeth4
+                pstrong${finalRenewablePercent}%strong of total energy mixp
+                ${selectedAdditionalPlan  `smallEnhanced with ${selectedAdditionalPlan.title}small`  ''}
+            div
+            div class=metric
+                h4💰 Total Investmenth4
+                pstrong$${totalInvestment.toFixed(1)} Billionstrong over 5-10 yearsp
+                smallIncluding all selected strategic planssmall
+            div
+            div class=metric
+                h4💼 Job Creationh4
+                pstrong${(jobsCreated1000).toFixed(0)}K jobsstrong direct and indirectp
+                ${selectedAdditionalPlan  'small+15% enhancement bonus appliedsmall'  ''}
+            div
+            div class=metric
+                h4📅 Implementation Timelineh4
+                pstrong10 yearsstrong phased approachp
+                smallFoundation → Scale-up → Optimization phasessmall
+            div
+        div
+    div
+    
+    div class=section
+        h3🏛️ City Profile & Contexth3
+        div class=grid
+            div
+                pstrongPopulationstrong ${currentScenario.population} millionp
+                pstrongGDP per Capitastrong $${currentScenario.gdpPerCapita.toLocaleString()}p
+                pstrongEnergy Demandstrong ${currentScenario.energyDemand} MWp
+                pstrongEconomic Classificationstrong ${
+                    currentScenario.gdpPerCapita = 40000  'High-Income' 
+                    currentScenario.gdpPerCapita = 25000  'Upper-Middle-Income' 
+                    currentScenario.gdpPerCapita = 15000  'Middle-Income' 
+                    currentScenario.gdpPerCapita = 10000  'Lower-Middle-Income' 
+                    currentScenario.gdpPerCapita = 6000  'Lower-Income' 
+                    currentScenario.gdpPerCapita = 3000  'Low-Income'  'Very Low-Income'
+                }p
+            div
+            div
+                pstrongCO₂ per Capitastrong ${currentScenario.co2PerCapita} tonsyearp
+                pstrongEconomic Activitiesstrong ${currentScenario.economicActivities}p
+                pstrongStrategy Typestrong ${selectedAdditionalPlan  'Enhanced Portfolio'  'Core Portfolio'}p
+            div
+        div
+    div
+    
+    div class=section
+        h3🎯 Complete Strategic Plan Portfolioh3
+        h4Core Strategic Plansh4
+        ${Array.from(selectedPlans).map(planId = {
+            const plan = currentScenario.availablePlans.find(p = p.id === planId);
+            return plan  `div class=plan
+                h4✅ ${plan.title}h4
+                p${plan.description}p
+                pstrongCoststrong ${plan.cost}  strongTimelinestrong ${plan.timeline}  strongTypestrong ${plan.type === 'sustainable'  '🌱 Sustainable'  plan.type === 'unsustainable'  '⚠️ High Emissions'  '🌍 Global Cooperation'}p
+                smallstrongImpactstrong ${Object.entries(plan.impact).map(([source, change]) = 
+                    `${source.charAt(0).toUpperCase() + source.slice(1)} ${change  0  '+'  ''}${change}%`
+                ).join(', ')  'Efficiency improvements'}small
+            div`  '';
+        }).join('')}
+        
+        ${selectedAdditionalPlan  `
+        h4Enhancement Planh4
+        div class=additional-plan
+            h4⭐ ${selectedAdditionalPlan.title}h4
+            pAdditional strategic enhancement selected for final optimizationp
+            pstrongTypestrong Performance Enhancement  strongTimelinestrong 3-6 yearsp
+            smallstrongBenefitstrong +20% efficiency gain and system optimizationsmall
+        div`  ''}
+    div
+    
+    div class=section
+        h3📈 Final Energy Mix Transformationh3
+        div class=grid
+            div class=chart
+                h4Original Mixh4
+                ${Object.entries(currentScenario.currentMix).map(([source, percent]) = 
+                    `p${source.charAt(0).toUpperCase() + source.slice(1)} ${percent}%p`
+                ).join('')}
+            div
+            div class=chart
+                h4Final Optimized Mixh4
+                ${Object.entries(finalMix).map(([source, percent]) = {
+                    const change = percent - (currentScenario.currentMix[source]  0);
+                    return `p${source.charAt(0).toUpperCase() + source.slice(1)} ${percent}%${change !== 0  ` span style=color ${change  0  '#28a745'  '#dc3545'}(${change  0  '+'  ''}${change}%)span`  ''}p`;
+                }).join('')}
+            div
+        div
+        div class=impact-card
+            h4🎯 Transformation Summaryh4
+            pRenewable energy increased from ${['solar', 'wind', 'hydro'].reduce((sum, source) = sum + (currentScenario.currentMix[source]  0), 0)}% to strong${finalRenewablePercent}%strong 
+            (+${finalRenewablePercent - ['solar', 'wind', 'hydro'].reduce((sum, source) = sum + (currentScenario.currentMix[source]  0), 0)}% improvement)p
+            pCoal dependency reduced from ${currentScenario.currentMix.coal  0}% to strong${finalMix.coal  0}%strongp
+        div
+    div
+    
+    div class=section
+        h3🌍 Environmental & Climate Impacth3
+        div class=impact-card
+            h4🌱 Environmental Transformationh4
+            pThe complete energy strategy will reduce ${currentScenario.name}'s carbon footprint by approximately strong${((['solar', 'wind', 'hydro'].reduce((sum, source) = sum + Math.max(0, finalMix[source] - currentScenario.currentMix[source]), 0))  0.8  (selectedAdditionalPlan  1.3  1.0)).toFixed(1)}%strong through systematic renewable energy adoption${selectedAdditionalPlan  ' enhanced by ' + selectedAdditionalPlan.title.toLowerCase()  ''}.p
+            ul
+                listrongAir Qualitystrong Significant reduction in particulate matter and NOx emissionsli
+                listrongWater Conservationstrong Reduced cooling water requirements for power generationli
+                listrongPublic Healthstrong Improved respiratory health outcomes and reduced healthcare costsli
+                listrongClimate Leadershipstrong Sets example for regional sustainable developmentli
+            ul
+        div
+        
+        div class=expert-quote
+            h4🌱 Expert Environmental Assessmenth4
+            pstrongDr. Maria Santos, Climate Policy Institutestrongp
+            pThe final strategy for ${currentScenario.name} represents exemplary climate leadership. Achieving ${finalRenewablePercent}% renewable energy${selectedAdditionalPlan  ' with ' + selectedAdditionalPlan.title.toLowerCase() + ' enhancement'  ''} sets a new standard for urban sustainability and demonstrates how cities can lead the global energy transition.p
+        div
+        
+        div class=expert-quote
+            h4🌍 International Recognitionh4
+            pstrong🇺🇳 UN Climate Change Secretariatstrongp
+            p${currentScenario.name}'s comprehensive energy transformation strategy exceeds Paris Agreement expectations and demonstrates climate leadership that can inspire global action. This approach should serve as a model for cities worldwide.p
+        div
+    div
+    
+    div class=section
+        h3💰 Comprehensive Economic Analysish3
+        pThe final energy strategy represents a balanced approach to sustainable development, with substantial economic benefits and strategic long-term value creation.p
+        div class=grid
+            div class=metric
+                h4Direct Economic Benefitsh4
+                ul
+                    listrong${Math.round(jobsCreated  0.6).toLocaleString()}strong direct jobs in renewable energy sectorsli
+                    listrong$${(totalInvestment  0.15).toFixed(1)}Bstrong annual energy cost savingsli
+                    listrong${(totalInvestment  (currentScenario.gdpPerCapita  currentScenario.population  1000)  100).toFixed(2)}%strong GDP growth contributionli
+                    liEnhanced energy security and independenceli
+                ul
+            div
+            div class=metric
+                h4Indirect Economic Benefitsh4
+                ul
+                    listrong${Math.round(jobsCreated  0.4).toLocaleString()}strong indirect jobs in supporting industriesli
+                    liTechnology sector growth and innovationli
+                    liClean energy export opportunitiesli
+                    liImproved international investment attractivenessli
+                    ${selectedAdditionalPlan  'listrong+15%strong efficiency bonus from enhancement planli'  ''}
+                ul
+            div
+        div
+        
+        div class=impact-card
+            h4💡 Investment Strategy Assessmenth4
+            pstrongFinancial Feasibilitystrong ${
+                (totalInvestment  (((currentScenario.gdpPerCapita  currentScenario.population  1000000)  1000000000)  (
+                    currentScenario.gdpPerCapita = 40000  0.0455 
+                    currentScenario.gdpPerCapita = 25000  0.026 
+                    currentScenario.gdpPerCapita = 15000  0.012 
+                    currentScenario.gdpPerCapita = 10000  0.008 
+                    currentScenario.gdpPerCapita = 6000  0.005 
+                    currentScenario.gdpPerCapita = 3000  0.003  0.002
+                )  10)  (
+                    currentScenario.gdpPerCapita = 40000  2.0 
+                    currentScenario.gdpPerCapita = 25000  2.8 
+                    currentScenario.gdpPerCapita = 15000  4.0 
+                    currentScenario.gdpPerCapita = 10000  5.6 
+                    currentScenario.gdpPerCapita = 6000  7.6 
+                    currentScenario.gdpPerCapita = 3000  11.0  16.0
+                )  0.25) = 0.6  'Highly Feasible - Well within budget capacity' 
+                (totalInvestment  (((currentScenario.gdpPerCapita  currentScenario.population  1000000)  1000000000)  (
+                    currentScenario.gdpPerCapita = 40000  0.0455 
+                    currentScenario.gdpPerCapita = 25000  0.026 
+                    currentScenario.gdpPerCapita = 15000  0.012 
+                    currentScenario.gdpPerCapita = 10000  0.008 
+                    currentScenario.gdpPerCapita = 6000  0.005 
+                    currentScenario.gdpPerCapita = 3000  0.003  0.002
+                )  10)  (
+                    currentScenario.gdpPerCapita = 40000  2.0 
+                    currentScenario.gdpPerCapita = 25000  2.8 
+                    currentScenario.gdpPerCapita = 15000  4.0 
+                    currentScenario.gdpPerCapita = 10000  5.6 
+                    currentScenario.gdpPerCapita = 6000  7.6 
+                    currentScenario.gdpPerCapita = 3000  11.0  16.0
+                )  0.25) = 0.8  'Feasible - Manageable with proper financial planning' 
+                (totalInvestment  (((currentScenario.gdpPerCapita  currentScenario.population  1000000)  1000000000)  (
+                    currentScenario.gdpPerCapita = 40000  0.0455 
+                    currentScenario.gdpPerCapita = 25000  0.026 
+                    currentScenario.gdpPerCapita = 15000  0.012 
+                    currentScenario.gdpPerCapita = 10000  0.008 
+                    currentScenario.gdpPerCapita = 6000  0.005 
+                    currentScenario.gdpPerCapita = 3000  0.003  0.002
+                )  10)  (
+                    currentScenario.gdpPerCapita = 40000  2.0 
+                    currentScenario.gdpPerCapita = 25000  2.8 
+                    currentScenario.gdpPerCapita = 15000  4.0 
+                    currentScenario.gdpPerCapita = 10000  5.6 
+                    currentScenario.gdpPerCapita = 6000  7.6 
+                    currentScenario.gdpPerCapita = 3000  11.0  16.0
+                )  0.25) = 1.0  'Challenging - Requires external financing and extended timeline' 
+                'Requires Significant Support - International financing and phased implementation essential'
+            }p
+            pThis strategy balances ambitious environmental goals with realistic economic constraints, providing a pathway for sustainable energy transition.p
+        div
+    div
+    
+    div class=section
+        h3🗓️ Final Implementation Roadmaph3
+        div class=grid
+            div class=chart
+                h4Phase 1 Foundation & Launch (Years 1-2)h4
+                ul style=text-align left;
+                    liComprehensive policy framework developmentli
+                    liInitial renewable energy pilot projectsli
+                    liWorkforce development programsli
+                    liGrid infrastructure upgradesli
+                    ${selectedAdditionalPlan  `li${selectedAdditionalPlan.title} planning and initial implementationli`  'liStakeholder engagement and community outreachli'}
+                ul
+            div
+            div class=chart
+                h4Phase 2 Scale-Up & Integration (Years 3-5)h4
+                ul style=text-align left;
+                    liLarge-scale renewable installationsli
+                    liSystematic fossil fuel plant decommissioningli
+                    liAdvanced energy storage deploymentli
+                    liPublic-private partnershipsli
+                    ${selectedAdditionalPlan  `liFull deployment of ${selectedAdditionalPlan.title.toLowerCase()}li`  'liRegional energy cooperation agreementsli'}
+                ul
+            div
+        div
+        div class=chart
+            h4Phase 3 Optimization & Leadership (Years 6-10)h4
+            ul style=text-align left;
+                liSystem-wide performance optimization and efficiency gainsli
+                liNext-generation clean energy technology integrationli
+                liRegional energy trading and export opportunitiesli
+                liGlobal knowledge sharing and technical assistance programsli
+                liLong-term sustainability monitoring and adaptive managementli
+            ul
+        div
+    div
+    
+    div class=section
+        h3🎯 Strategy Completion & Next Stepsh3
+        div class=impact-card
+            h4🏆 Final Strategy Summaryh4
+            pThis comprehensive energy transition strategy for ${currentScenario.name} represents a complete, implementable roadmap toward sustainable energy independence. The strategy includesp
+            ul
+                listrong${selectedPlans.size}strong core strategic plans addressing key energy prioritiesli
+                ${selectedAdditionalPlan  `listrong1strong enhancement plan (${selectedAdditionalPlan.title}) for optimizationli`  ''}
+                listrong10-yearstrong phased implementation timelineli
+                listrong${finalRenewablePercent}%strong renewable energy targetli
+                listrong$${totalInvestment.toFixed(1)}Bstrong total investment requirementli
+                listrong${(jobsCreated1000).toFixed(0)}Kstrong jobs created across the economyli
+            ul
+        div
+        
+        div class=metric
+            h4🚀 Immediate Next Stepsh4
+            ol
+                listrongStakeholder Engagementstrong Present strategy to city council, utility companies, and community leadersli
+                listrongFinancing Strategystrong Develop detailed financing plan and identify funding sourcesli
+                listrongRegulatory Frameworkstrong Begin policy development and regulatory approval processesli
+                listrongPartnership Developmentstrong Establish relationships with technology providers and implementation partnersli
+                listrongPublic Communicationstrong Launch public awareness campaign about the energy transitionli
+            ol
+        div
+    div
+    
+    footer style=margin-top 50px; padding-top 20px; border-top 2px solid #dee2e6; text-align center; color #6c757d;
+        pstrongFinal Comprehensive Energy Strategy Reportstrongp
+        pGenerated by City Energy Mix Optimizer  ${new Date().toLocaleDateString()}p
+        pStrategy Status Complete  Implementation Ready Yesp
+    footer
+body
+html`;
+        }
+
+         Generate renewable energy cost breakdown
+        function generateRenewableCostBreakdown() {
+            if (!currentScenario) return '';
+            
+             Get development level tier
+            let developmentTier;
+            if (currentScenario.gdpPerCapita = 40000) {
+                developmentTier = 'high';
+            } else if (currentScenario.gdpPerCapita = 25000) {
+                developmentTier = 'upperMiddle';
+            } else if (currentScenario.gdpPerCapita = 12000) {
+                developmentTier = 'lowerMiddle';
+            } else if (currentScenario.gdpPerCapita = 6000) {
+                developmentTier = 'lower';
+            } else {
+                developmentTier = 'low';
+            }
+            
+             Calculate costs for major renewable technologies
+            const demandMW = parseInt(document.getElementById('energyDemand').value);
+            const renewableSources = ['solar', 'wind', 'hydro'];
+            
+            let costBreakdown = '';
+            
+            renewableSources.forEach(source = {
+                const data = energyData[source];
+                const baseCapex = data.capex;
+                const baseOpex = data.opex;
+                const gridCost = data.gridIntegration;
+                const financingMultiplier = data.financingMultiplier[developmentTier];
+                
+                 Calculate adjusted costs for this development level
+                const adjustedCapex = Math.round(baseCapex  financingMultiplier);
+                const adjustedOpex = Math.round(baseOpex  financingMultiplier);
+                const adjustedGridCost = Math.round(gridCost  financingMultiplier);
+                
+                 Calculate total system cost for 100MW installation
+                const totalSystemCost = (adjustedCapex + adjustedGridCost)  100;  100MW
+                const annualOpCost = adjustedOpex  100  8760  1000;  Annual operating cost
+                
+                costBreakdown += `
+                    div class=mb-3 p-3 bg-white border border-red-100 rounded-lg
+                        div class=flex items-center mb-2
+                            span class=text-lg mr-2${getSourceIcon(source)}span
+                            h5 class=font-semibold text-gray-800${source.charAt(0).toUpperCase() + source.slice(1)} Powerh5
+                            span class=ml-auto text-xs bg-red-100 text-red-600 px-2 py-1 rounded
+                                ${financingMultiplier.toFixed(1)}x cost premium
+                            span
+                        div
+                        div class=space-y-1 text-sm
+                            div class=flex justify-between
+                                spanCapital Cost (CAPEX)span
+                                span class=font-medium$${adjustedCapex.toLocaleString()}kWspan
+                            div
+                            div class=flex justify-between
+                                spanOperating Cost (OPEX)span
+                                span class=font-medium$${adjustedOpex}MWhspan
+                            div
+                            div class=flex justify-between
+                                spanGrid Integrationspan
+                                span class=font-medium$${adjustedGridCost.toLocaleString()}kWspan
+                            div
+                            div class=flex justify-between border-t pt-1 font-semibold
+                                span100MW System Costspan
+                                span class=text-red-600$${(totalSystemCost1000000).toFixed(0)}Mspan
+                            div
+                            div class=flex justify-between
+                                spanAnnual Operationspan
+                                span class=text-red-600$${(annualOpCost1000000).toFixed(1)}Myearspan
+                            div
+                        div
+                    div
+                `;
+            });
+            
+             Add comparison with fossil fuels
+            const coalData = energyData.coal;
+            const gasData = energyData.gas;
+            const coalCapex = Math.round(coalData.capex  coalData.financingMultiplier[developmentTier]);
+            const gasCapex = Math.round(gasData.capex  gasData.financingMultiplier[developmentTier]);
+            
+            costBreakdown += `
+                div class=mt-4 p-3 bg-gray-100 border border-gray-200 rounded-lg
+                    h5 class=font-semibold text-gray-800 mb-2🔥 Fossil Fuel Comparison (100MW)h5
+                    div class=grid grid-cols-2 gap-4 text-sm
+                        div
+                            div class=font-medium⚫ Coal Plantdiv
+                            divCAPEX $${coalCapex.toLocaleString()}kWdiv
+                            divSystem $${(coalCapex  100  1000000).toFixed(0)}Mdiv
+                        div
+                        div
+                            div class=font-medium🔥 Gas Plantdiv
+                            divCAPEX $${gasCapex.toLocaleString()}kWdiv
+                            divSystem $${(gasCapex  100  1000000).toFixed(0)}Mdiv
+                        div
+                    div
+                div
+            `;
+            
+             Add financing challenge explanation
+            let challengeText = '';
+            if (developmentTier === 'low') {
+                challengeText = `div class=mt-3 p-3 bg-red-100 border border-red-300 rounded-lg text-sm text-red-800
+                    strong🚨 Critical Financing Realitystrong Renewable energy costs are 3-4x higher for ${currentScenario.name} due to
+                    br• High sovereign risk and borrowing costs
+                    br• Import dependencies for technology
+                    br• Limited local manufacturing capacity
+                    br• Currency volatility and inflation risks
+                div`;
+            } else if (developmentTier === 'lower') {
+                challengeText = `div class=mt-3 p-3 bg-orange-100 border border-orange-300 rounded-lg text-sm text-orange-800
+                    strong⚠️ Financing Challengesstrong ${currentScenario.name} faces 2-3x higher renewable costs due to higher interest rates, technology imports, and limited access to green financing.
+                div`;
+            } else if (developmentTier === 'lowerMiddle') {
+                challengeText = `div class=mt-3 p-3 bg-yellow-100 border border-yellow-300 rounded-lg text-sm text-yellow-800
+                    strong💡 Moderate Challengesstrong ${currentScenario.name} faces 80% higher renewable costs due to financing constraints and technology import dependencies.
+                div`;
+            }
+            
+            return costBreakdown + challengeText;
+        }
+
+         Initialize app when page loads
+        document.addEventListener('DOMContentLoaded', initApp);
+    script
+body
+html
